@@ -46,8 +46,7 @@ main{position:relative;z-index:2}
 #menu{position:fixed;inset:0;background:rgb(10,10,10);color:#f2f2f4;z-index:90;display:flex;flex-direction:column;justify-content:center;padding:0 clamp(1.2rem,6vw,6rem);visibility:hidden;clip-path:inset(0 0 100% 0)}
 #menu a{font-size:clamp(2.6rem,9vw,8rem);font-weight:800;letter-spacing:-.05em;line-height:1.05}#menu a:hover{color:var(--acc)}
 #fab{position:fixed;right:1.4rem;bottom:1.4rem;width:52px;height:52px;border-radius:50%;background:var(--acc);border:0;color:#fff;z-index:60;cursor:pointer;opacity:0;visibility:hidden;font-size:1.2rem}
-#sw{position:fixed;left:50%;bottom:1.2rem;translate:-50% 0;z-index:60;display:flex;gap:.3rem;padding:.3rem;border-radius:99px;background:rgba(128,128,128,.26)}
-#sw button{border:0;background:transparent;color:var(--fg);border-radius:99px;padding:.5rem 1.1rem;font:400 .85rem 'Inter Tight';cursor:pointer}#sw button.on{background:#f2f2f4;color:#0a0a0a}
+
 #ticks{position:fixed;right:0;top:0;bottom:0;display:flex;flex-direction:column;justify-content:space-between;padding:14vh 0;z-index:40;pointer-events:none}
 #ticks i{display:block;width:10px;height:1px;background:var(--mut);transition:width .3s,background .3s}#ticks i.on{width:24px;background:var(--fg)}
 @media(max-width:800px){#ticks{display:none}}
@@ -68,7 +67,7 @@ h2,h3{font-weight:600;letter-spacing:-.04em;line-height:1}
 /* hero */
 #hero{height:100svh;min-height:600px;padding:0;overflow:hidden}
 #pf{position:absolute;left:24vw;bottom:0;height:90svh;aspect-ratio:1269/1240}
-#pf img{width:100%;height:100%;display:block;filter:grayscale(1) contrast(1.1);-webkit-mask-image:radial-gradient(ellipse var(--rx,.5px) var(--ry,.5px) at var(--mx,-999px) var(--my,-999px),#000 35%,rgba(0,0,0,.65) 68%,transparent 100%);mask-image:radial-gradient(ellipse var(--rx,.5px) var(--ry,.5px) at var(--mx,-999px) var(--my,-999px),#000 35%,rgba(0,0,0,.65) 68%,transparent 100%)}
+#pf img{width:100%;height:100%;display:block;filter:grayscale(1) contrast(1.1);-webkit-mask-image:radial-gradient(ellipse var(--rx,.5px) var(--ry,.5px) at var(--mx,-999px) var(--my,-999px),#000 15%,rgba(0,0,0,.88) 32%,rgba(0,0,0,.62) 50%,rgba(0,0,0,.34) 68%,rgba(0,0,0,.12) 84%,transparent 100%);mask-image:radial-gradient(ellipse var(--rx,.5px) var(--ry,.5px) at var(--mx,-999px) var(--my,-999px),#000 15%,rgba(0,0,0,.88) 32%,rgba(0,0,0,.62) 50%,rgba(0,0,0,.34) 68%,rgba(0,0,0,.12) 84%,transparent 100%)}
 .hi{position:absolute;right:clamp(1.2rem,4vw,4rem);bottom:14vh;width:min(36rem,40vw)}
 .hi h1{font-size:clamp(2.2rem,4.1vw,4.2rem);font-weight:300;letter-spacing:-.05em;line-height:1.02}.sf{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.025em;font-size:1.12em}.pu{color:var(--acc)}.hi .ln{padding-bottom:.14em;margin-bottom:-.14em}
 .hi p{margin:1.4rem 0 1.8rem;color:var(--mut);font-size:.98rem}.hi .btns{display:flex;gap:1.4rem;align-items:center;flex-wrap:wrap}
@@ -88,6 +87,12 @@ h2,h3{font-weight:600;letter-spacing:-.04em;line-height:1}
 @keyframes hintIn{to{opacity:1}}@keyframes hintDot{50%{transform:scale(1.7);opacity:.5}}
 @media(pointer:coarse){.hint .hd{display:none}.hint .ht{display:inline}}
 @media(max-width:800px){.hint{left:50%;translate:-50% 0;top:calc(11svh + 46svh - 3.6rem);width:max-content;max-width:calc(100vw - 3rem);text-align:center;font-size:.66rem}.hint .hd,.hint .ht{background:none;-webkit-text-fill-color:currentColor;color:rgba(255,255,255,.92);font-weight:500;text-shadow:0 0 3px #0a0a0a,0 0 6px #0a0a0a,0 0 10px #0a0a0a,0 0 16px #0a0a0a,0 0 24px #0a0a0a}#uni{padding-bottom:3vh}#edu{padding-top:5vh}}
+#pf,#cp{-webkit-mask-image:radial-gradient(ellipse 72% 90% at 50% 40%,#000 68%,transparent 99%),linear-gradient(to bottom,#000 82%,transparent 99%);-webkit-mask-composite:source-in;mask-image:radial-gradient(ellipse 72% 90% at 50% 40%,#000 68%,transparent 99%),linear-gradient(to bottom,#000 82%,transparent 99%);mask-composite:intersect}
+.cue{display:flex;align-items:center;gap:.8rem;margin-top:1.8rem;color:var(--fg);font-size:.95rem}
+.cue i{position:relative;flex:none;width:2px;height:40px;overflow:hidden;background:rgba(255,255,255,.18)}
+.cue i::after{content:"";position:absolute;inset:0;background:var(--acc);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{from{transform:translateY(-100%)}to{transform:translateY(100%)}}
+@media(prefers-reduced-motion:reduce){.cue i::after{animation:none}}
 /* about */
 #about{padding-top:16vh}
 .lead{font-size:clamp(1.7rem,3.6vw,3.6rem);font-weight:300;letter-spacing:-.035em;line-height:1.1;max-width:24ch}.lead b{font-weight:800}
@@ -154,10 +159,10 @@ h2,h3{font-weight:600;letter-spacing:-.04em;line-height:1}
 #archive{padding-top:10vh}.arh{font-size:clamp(3rem,8vw,8rem);font-weight:800;letter-spacing:-.06em;margin-bottom:1rem}.arp{color:var(--mut);max-width:32rem;margin-bottom:3rem}
 .ar{display:grid;grid-template-columns:3.5rem minmax(0,1.2fr) minmax(0,2fr) auto 1.5rem;gap:1.5rem;align-items:baseline;border-top:1px solid var(--line);padding:1.3rem 0;transition:opacity .3s,padding .3s}#archive:hover .ar{opacity:.35}#archive .ar:hover{opacity:1;padding-left:.8rem}
 .ar h3{font-size:clamp(1.3rem,2.4vw,2.2rem);font-weight:600;letter-spacing:-.03em;overflow-wrap:anywhere}.ar p{color:var(--mut);font-size:.92rem;line-height:1.35}.ar em{font-style:normal;color:var(--acc)}
-#cp{position:absolute;right:5vw;bottom:0;height:min(72svh,calc(100svh - 13rem));aspect-ratio:1269/1240;pointer-events:none}#cp img{width:100%;height:100%;display:block;object-fit:cover;filter:grayscale(1) contrast(1.1);-webkit-mask-image:radial-gradient(ellipse var(--rx,.5px) var(--ry,.5px) at var(--mx,-999px) var(--my,-999px),#000 35%,rgba(0,0,0,.65) 68%,transparent 100%);mask-image:radial-gradient(ellipse var(--rx,.5px) var(--ry,.5px) at var(--mx,-999px) var(--my,-999px),#000 35%,rgba(0,0,0,.65) 68%,transparent 100%)}
+#cp{position:absolute;right:5vw;bottom:0;height:min(72svh,calc(100svh - 13rem));aspect-ratio:1269/1240;pointer-events:none}#cp img{width:100%;height:100%;display:block;object-fit:cover;filter:grayscale(1) contrast(1.1);-webkit-mask-image:radial-gradient(ellipse var(--rx,.5px) var(--ry,.5px) at var(--mx,-999px) var(--my,-999px),#000 15%,rgba(0,0,0,.88) 32%,rgba(0,0,0,.62) 50%,rgba(0,0,0,.34) 68%,rgba(0,0,0,.12) 84%,transparent 100%);mask-image:radial-gradient(ellipse var(--rx,.5px) var(--ry,.5px) at var(--mx,-999px) var(--my,-999px),#000 15%,rgba(0,0,0,.88) 32%,rgba(0,0,0,.62) 50%,rgba(0,0,0,.34) 68%,rgba(0,0,0,.12) 84%,transparent 100%)}
 footer{position:relative;z-index:2;padding:1.2rem clamp(1.2rem,6vw,6rem) 4.9rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 #cur{position:fixed;left:0;top:0;width:12px;height:12px;border-radius:50%;background:var(--fg);z-index:200;will-change:transform;pointer-events:none;translate:-50% -50%;display:none}@media(pointer:fine){#cur{display:block}}
-@media(max-width:800px){.ar{grid-template-columns:2.2rem minmax(0,1fr) auto;gap:.3rem 1rem}.ar i{grid-column:1;grid-row:1}.ar h3{grid-column:2;grid-row:1}.ar em{grid-column:3;grid-row:1}.ar p{grid-column:2/-1;grid-row:2}.ar span{grid-column:2/-1;grid-row:3}#contact{justify-content:flex-start;padding-top:max(5.8rem,10vh);padding-bottom:1.6rem}#cp{display:none}#sw{bottom:.8rem}}
+@media(max-width:800px){.ar{grid-template-columns:2.2rem minmax(0,1fr) auto;gap:.3rem 1rem}.ar i{grid-column:1;grid-row:1}.ar h3{grid-column:2;grid-row:1}.ar em{grid-column:3;grid-row:1}.ar p{grid-column:2/-1;grid-row:2}.ar span{grid-column:2/-1;grid-row:3}#contact{justify-content:flex-start;padding-top:max(5.8rem,10vh);padding-bottom:1.6rem}#cp{display:none}}
 @media(max-width:1100px) and (min-width:801px){.cwrap{max-width:min(54vw,34rem)}#cp{right:2vw;height:58svh}}
 @media(max-width:800px){.cwrap{max-width:none}#contact{min-height:0}}
 @media(max-width:520px){.cgrid{grid-template-columns:1fr}}
@@ -276,14 +281,13 @@ raf=requestAnimationFrame(frame);
 <header id="top"><a href="#hero">Shivam Soni <span class="dots">••</span></a><span class="c">Aspiring AI Engineer · Python Developer</span><div class="r"><span class="live">Open to work</span><a href="#about">About</a><a href="#work">Projects</a><a href="#contact">Contact</a><button class="pill" id="mb" aria-expanded="false">Menu <span class="dots">••</span></button></div></header>
 <nav id="menu" aria-label="Menu"><a href="#about">About</a><a href="#journey">Journey</a><a href="#work">Projects</a><a href="#uni">Skills</a><a href="#contact">Contact</a></nav>
 <button id="fab" aria-label="Open menu">☰</button>
-<div id="sw"><button class="on" data-t="#hero">Site</button><button data-t="#journey">Story</button></div>
 <div id="ticks" aria-hidden="true"></div>
 <main>
 <section id="hero" data-theme="dark" data-mode="portrait">
  <div class="geo"><div class="globe"></div><div><b>Indore, India <span id="clk"></span></b><br>Madhya Pradesh</div></div>
  <div id="pf"><img alt="Portrait of Shivam Soni" width="720" height="703" src="photo.webp"></div>
  <p class="mono hint" id="hint" aria-hidden="true"><span class="hd">I’m made of 10,000 particles. Disturb a few.</span><span class="ht">I’m made of 10,000 particles. Swipe through a few.</span></p>
- <div class="hi"><h1><span class="ln"><i>Hi, I’m <em class="sf">Shivam Soni.</em></i></span><span class="ln"><i>I build <em class="sf pu">intelligent</em> things with AI.</i></span></h1><p>Fourth-year B.Tech Computer Science and Engineering student. I started with Python and now build practical applications with machine learning, Generative AI and agentic workflows.</p><div class="btns"><a class="btn p" href="#work">Explore my work</a><a class="btn" href="#journey" style="border:0;padding-left:0">Experience my journey ↗</a></div></div>
+ <div class="hi"><h1><span class="ln"><i>Hi, I’m <em class="sf">Shivam Soni.</em></i></span><span class="ln"><i>I build <em class="sf pu">intelligent</em> things with AI.</i></span></h1><p>Fourth-year B.Tech Computer Science and Engineering student. I started with Python and now build practical applications with machine learning, Generative AI and agentic workflows.</p><div class="cue" aria-hidden="true"><i></i>Scroll to experience my journey</div></div>
 </section>
 
 <section id="marq" data-theme="dark" data-mode="name" aria-hidden="true"><div class="row" style="justify-content:flex-end"><span class="mono">From Indore, for the world</span></div></section>
@@ -394,6 +398,9 @@ const secs=$$('[data-theme]');
    Mode is a pure function of scroll position (pick), never of enter/leave events, so it cannot go stale
    when scrolling up, jumping via the menu, resizing or refreshing ScrollTrigger. One ticker = one loop. */
 /* SCAT: scatter distance multiplier. 1 was the original (+-0.35 of the screen at full scroll scatter); 2 = twice the horizontal and vertical reach */
+const CUR_SHIFT=28;/* max px the hero particles drift with the cursor */
+let psx=0,psy=0;
+const CUR_R=260;/* how far (px) particles react to the cursor */
 const leadEl=document.querySelector('#lead'),SCAT=2,cv=$('#px'),ctx=cv.getContext('2d'),BASE_N=innerWidth<800?6500:9000,N=Math.round(BASE_N*1.8),BASE_NP=Math.floor(BASE_N*.22),NP=Math.floor(N*.22),coarse=matchMedia('(pointer:coarse)').matches;
 let DPR=1,W=0,H=0;const fit=()=>{DPR=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0)};fit();
 let lw=W,rzr=0;addEventListener('resize',()=>{cancelAnimationFrame(rzr);rzr=requestAnimationFrame(()=>{if(innerWidth!==lw||(coarse?Math.abs(innerHeight-H)>150:innerHeight!==H)){lw=innerWidth;fit()}})});
@@ -456,7 +463,7 @@ const ST=[
    x.closePath();x.fill()})}];
 const illus=()=>{const r=E.il.getBoundingClientRect(),w=Math.min(r.width,r.height*4/3)*(W<=800?.92:1),h=w*.75;return{x:r.left+(r.width-w)/2,y:r.top+(r.height-h)/2+(W<=800?8:0),w,h}};
 const M={portrait:{get:()=>box(E.pf),src:port},contact:{get:()=>box(E.cp),src:port},
- name:{get:()=>{const r=$('#marq').getBoundingClientRect(),p=clamp(-r.top/r.height),w=W*(W<800?2.5:1.9),h=w/8;return{x:W*.04-p*(w-W),y:r.top+r.height*.4-h/2,w,h}},
+ name:{get:()=>{const r=$('#marq').getBoundingClientRect(),p=clamp(-r.top/r.height),w=W*1.9,h=w/8;return{x:W*.04-p*(w-W),y:r.top+r.height*.4-h/2,w,h}},
   src:()=>{const t='Shivam • Soni • Shivam • Soni',f='800 100px "Inter Tight",sans-serif';if(document.fonts&&!document.fonts.check(f))return null;return sample('name',(x,w,h)=>{x.font=f;const m=x.measureText(t).width;x.font=f.replace('100px',(100*(w-20)/m)+'px');x.textBaseline='middle';x.fillStyle='#fff';x.fillText(t,10,h/2)},1600,200)}},
  badge:{get:()=>{const r=E.bd.getBoundingClientRect(),d=Math.min(r.width,r.height);return{x:r.left+(r.width-d)/2,y:r.top+(r.height-d)/2,w:d,h:d}},
   src:()=>sample('badge',(x,w,h)=>{const c=w/2;x.fillStyle=x.strokeStyle='#fff';
@@ -510,7 +517,7 @@ function lens(T){
  if(!act&&lr<.6)return;
  const r=el.getBoundingClientRect();let tx=lx,ty=ly,tr=0;
  if(act){
-  if(mx>-900){tx=mx-r.left;ty=my-r.top;tr=Math.max(105,r.width*.225)}
+  if(mx>-900){tx=mx-r.left;ty=my-r.top;tr=Math.max(125,r.width*.27)}
   else{tx=r.width*(.5+.24*Math.sin(T*.7));ty=r.height*(.4+.1*Math.cos(T*.9));tr=Math.max(75,r.width*.21)}
  }
  lx+=(tx-lx)*.16;ly+=(ty-ly)*.16;lr+=(tr-lr)*.1;
@@ -529,6 +536,9 @@ gsap.ticker.add(()=>{cogTheme();applyTheme(); if(INTRO&&!INTRO.done&&(!INTRO.beg
  if(mode==='badge'){if(!gReady){const sp=M.s0.src();if(sp&&sp.p.length){for(let i=0;i<N;i++){const q=sp.p[(R()*sp.p.length)|0];TU2[i]=q[0];TV2[i]=q[1]}gReady=true}}
   const lr=leadEl.getBoundingClientRect(),lit=(H*.8-lr.top)-(H*.35+lr.height),gT=reduce||!gReady?0:clamp(((lit/(H*.35+lr.height)+1-(W<=800?sR():sRdf()))*(H*.35+lr.height))/(H*.45));gl+=(gT-gl)*.22}else gl+=(0-gl)*.2;
  const gb=mode==='badge'&&gReady?illus():null,ge=gb?sm(clamp((H*1.05-gb.y)/(H*.55))):0,sa=mode==='badge'?gl*(1-ge):0;
+ /* hero drift: follows the cursor anywhere except over the figure, where it returns to zero so particles and photo stay aligned */
+ const fu=(mx-b.x)/b.w,fv=(my-b.y)/b.h,onFig=fv>0&&fv<1&&(fv<.52?fu>.25&&fu<.75:fu>0&&fu<1),drift=mode==='portrait'&&mx>-900&&!onFig&&!reduce;
+ psx+=((drift?(mx/W-.5)*2*CUR_SHIFT:0)-psx)*.06;psy+=((drift?(my/H-.5)*2*CUR_SHIFT:0)-psy)*.06;
  ctx.clearRect(0,0,W,H);ctx.globalAlpha=Math.min(1,alpha)*gj*(1-.7*sa);
  /* scatter = scroll scatter (portrait) + a burst each time a new shape is built (journey stages, contact portrait), both scaled by SCAT */
  const bu=reduce||(W<=800&&(mode==='badge'||isS))?0:Math.pow(1-clamp((now-burstT)/BURST),2.5),am=Math.min(1.25,sc+bu+(mode==='badge'?sa*.8:0)),ph=W<=800,k0=reduce?1:.09,sx=am*W*.35*SCAT*(ph?1.7:1),sy=am*H*.35*SCAT*(ph?1.7:1),fold=am>.01&&!reduce&&!ph,/* phones: scatter runs past the screen edges instead of bouncing back inside */rot=mode&&M[mode].spin&&!reduce?M[mode].spin(T):0,cr=Math.cos(rot),sr=Math.sin(rot),cx0=b.x+b.w/2,cy0=b.y+b.h/2,hit=mx>-900,a1=(T*211.9)|0,a2=(T*179.3)|0;
@@ -541,11 +551,12 @@ gsap.ticker.add(()=>{cogTheme();applyTheme(); if(INTRO&&!INTRO.done&&(!INTRO.beg
   for(let i=g?blueCount:0;i<i1;i++){let tx,ty;if(rot){const dx=(TU[i]-.5)*b.w,dy=(TV[i]-.5)*b.h;tx=cx0+dx*cr-dy*sr;ty=cy0+dx*sr+dy*cr}else{tx=b.x+TU[i]*b.w;ty=b.y+TV[i]*b.h}
    if(gb){tx+=(gb.x+TU2[i]*gb.w-tx)*ge;ty+=(gb.y+TV2[i]*gb.h-ty)*ge}
    const ox=RX[i]*sx,oy=RY[i]*sy;
+   if(mode==='portrait'){const dp=1+.45*RX[i];/* varied depth */tx+=psx*dp;ty+=psy*dp}
    if(fold){/* reflect the scatter back into the screen so scattered particles are never lost off-screen */let u=tx+ox,v=ty+oy;if(tx>=0&&tx<=W){u=u<0?-u:u>W?2*W-u:u}if(ty>=0&&ty<=H){v=v<0?-v:v>H?2*H-v:v}tx=u;ty=v}else{tx+=ox;ty+=oy}
    if(jb>.001){tx+=(b.x+b.w/2+RX[i]*W*.3-tx)*jb;ty+=(b.y+b.h/2+RY[i]*H*.16-ty)*jb}
    if(jt){tx+=SIN[(a1+P1[i])&1023]*jt;ty+=SIN[(a2+P2[i]+256)&1023]*jt}
    let xi=X[i]+=(tx-X[i])*k,yi=Y[i]+=(ty-Y[i])*k;
-   if(hit){const dx=xi-mx,dy=yi-my,d2=dx*dx+dy*dy;if(d2<9000){const d=Math.sqrt(d2)||1,f=(1-d/95)*7;xi=X[i]+=dx/d*f;yi=Y[i]+=dy/d*f}}
+   if(hit){const dx=xi-mx,dy=yi-my,d2=dx*dx+dy*dy;/* gentle ripple and swirl around the cursor, reaching past the photo reveal */if(!reduce&&d2<CUR_R*CUR_R){const d=Math.sqrt(d2)||1,q=1-d/CUR_R,w=q*(1+.35*Math.sin(d*.06-T*5));xi=X[i]+=(dx*3*w-dy*2*q)/d;yi=Y[i]+=(dy*3*w+dx*2*q)/d}if(d2<9000){const d=Math.sqrt(d2)||1,f=(1-d/95)*7;xi=X[i]+=dx/d*f;yi=Y[i]+=dy/d*f}}
    if(xi>-4&&xi<W&&yi>-4&&yi<H)ctx.fillRect(xi,yi,z,z)}}
   if(mode&&OV[mode]&&alpha>.05){ctx.globalAlpha=Math.min(1,alpha)*gj*Math.min(1,(now-modeT)/1100);OV[mode](b,T)}});
 /* pre-sample every target while idle so the first visit to a phase never hitches */
@@ -556,6 +567,9 @@ function warm(){const jobs=[()=>port(),()=>M.badge.src(),()=>M.name.src(),...ST.
 function split(el){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);
  ns.forEach(n=>{const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t))f.append(' ');else{const s=document.createElement('span');s.className='w';s.textContent=t;f.append(s)}});n.replaceWith(f)})}
 const reveal=el=>{if(!reduce)gsap.fromTo(el.querySelectorAll('.w'),{opacity:.15},{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:el,start:'top 80%',end:'bottom 45%',scrub:true}})};
+/* hold the screen once the particle name has formed; created before the later triggers so they include the pin spacing */
+const NAME_PAUSE=.8;/* extra scroll, in screen heights */
+if(!reduce)ScrollTrigger.create({trigger:'#marq',start:'top top',end:()=>'+='+innerHeight*NAME_PAUSE,pin:true,invalidateOnRefresh:true});
 $$('#lead,[data-split]').forEach(split);reveal($('#lead'));
 
 /* chrome: ticks, clock, menu */
@@ -566,7 +580,6 @@ const menu=$('#menu');let open=false;
 function closeMenu(){if(!open)return;open=false;$('#mb').setAttribute('aria-expanded','false');gsap.to(menu,{clipPath:'inset(0 0 100% 0)',duration:.6,ease:'power3.inOut',onComplete:()=>menu.style.visibility='hidden'})}
 function openMenu(){open=true;$('#mb').setAttribute('aria-expanded','true');menu.style.visibility='visible';gsap.to(menu,{clipPath:'inset(0 0 0% 0)',duration:.6,ease:'power3.inOut'})}
 [$('#mb'),$('#fab')].forEach(b=>b.addEventListener('click',()=>open?closeMenu():openMenu()));addEventListener('keydown',e=>e.key==='Escape'&&closeMenu());
-$$('#sw button').forEach(b=>b.addEventListener('click',()=>{$$('#sw button').forEach(x=>x.classList.toggle('on',x===b));go(b.dataset.t)}));
 ScrollTrigger.create({trigger:'#hero',start:'bottom 70%',onToggle:s=>gsap.to('#fab',{autoAlpha:s.isActive?0:1,duration:.3})});
 
 
