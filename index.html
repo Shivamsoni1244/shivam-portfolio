@@ -131,6 +131,7 @@ h2,h3{font-weight:600;letter-spacing:-.04em;line-height:1}
 /* universe */
 .hl{display:flex;gap:2rem;align-items:baseline;border-top:1px solid var(--line);padding:1.6rem 0;flex-wrap:wrap}.hl>*{transition:opacity .3s}#uni:hover .hl>*{opacity:.3}#uni .hl:hover>*{opacity:1}
 .hl h3{font-size:clamp(1.6rem,4vw,3.6rem);min-width:min(100%,14ch);font-weight:600}.hl .chips{margin:0;flex:1}
+@media(max-width:800px){.hl{flex-direction:column;align-items:flex-start;gap:.9rem}.hl .chips{flex:none;width:100%}}
 /* edu */
 .edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:3rem;margin-top:5rem}.edu h4{margin-bottom:1rem;font-weight:400}.edu p{margin-bottom:1.1rem;color:var(--mut);line-height:1.4}.edu b{color:var(--fg);display:block}
 .bc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2.5rem;margin-top:3rem}.bc h3{font-size:1.5rem;margin-bottom:.6rem}.bc p{color:var(--mut)}
@@ -399,11 +400,11 @@ const secs=$$('[data-theme]');
    when scrolling up, jumping via the menu, resizing or refreshing ScrollTrigger. One ticker = one loop. */
 /* SCAT: scatter distance multiplier. 1 was the original (+-0.35 of the screen at full scroll scatter); 2 = twice the horizontal and vertical reach */
 const CUR_SHIFT=28;/* max px the hero particles drift with the cursor */
-let psx=0,psy=0;
+let psx=0,psy=0,lastPY=null;
 const CUR_R=260;/* how far (px) particles react to the cursor */
-const leadEl=document.querySelector('#lead'),SCAT=2,cv=$('#px'),ctx=cv.getContext('2d'),BASE_N=innerWidth<800?6500:9000,N=Math.round(BASE_N*1.8),BASE_NP=Math.floor(BASE_N*.22),NP=Math.floor(N*.22),coarse=matchMedia('(pointer:coarse)').matches;
-let DPR=1,W=0,H=0;const fit=()=>{DPR=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0)};fit();
-let lw=W,rzr=0;addEventListener('resize',()=>{cancelAnimationFrame(rzr);rzr=requestAnimationFrame(()=>{if(innerWidth!==lw||(coarse?Math.abs(innerHeight-H)>150:innerHeight!==H)){lw=innerWidth;fit()}})});
+const leadEl=document.querySelector('#lead'),SCAT=2,cv=$('#px'),ctx=cv.getContext('2d'),BASE_N=innerWidth<800?3600:9000,N=Math.round(BASE_N*1.8),BASE_NP=Math.floor(BASE_N*.22),NP=Math.floor(N*.22),coarse=matchMedia('(pointer:coarse)').matches;
+let DPR=1,W=0,H=0;const fit=()=>{DPR=Math.min(devicePixelRatio||1,innerWidth<800?1.25:1.5);W=cv.clientWidth||innerWidth;H=cv.clientHeight||innerHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0)};fit();
+let rzr=0;addEventListener('resize',()=>{cancelAnimationFrame(rzr);rzr=requestAnimationFrame(()=>{if(cv.clientWidth!==W||cv.clientHeight!==H)fit()})});
 const X=new Float32Array(N),Y=new Float32Array(N),RX=new Float32Array(N),RY=new Float32Array(N),TU=new Float32Array(N),TV=new Float32Array(N),TU2=new Float32Array(N),TV2=new Float32Array(N),P1=new Uint16Array(N),P2=new Uint16Array(N),SIN=new Float32Array(1024);
 for(let i=0;i<1024;i++)SIN[i]=Math.sin(i/1024*6.283185);
 for(let i=0;i<N;i++){X[i]=R()*W;Y[i]=R()*H;RX[i]=R()*2-1;RY[i]=R()*2-1;P1[i]=R()*1024;P2[i]=R()*1024}
@@ -536,8 +537,10 @@ gsap.ticker.add(()=>{cogTheme();applyTheme(); if(INTRO&&!INTRO.done&&(!INTRO.beg
  if(mode==='badge'){if(!gReady){const sp=M.s0.src();if(sp&&sp.p.length){for(let i=0;i<N;i++){const q=sp.p[(R()*sp.p.length)|0];TU2[i]=q[0];TV2[i]=q[1]}gReady=true}}
   const lr=leadEl.getBoundingClientRect(),lit=(H*.8-lr.top)-(H*.35+lr.height),gT=reduce||!gReady?0:clamp(((lit/(H*.35+lr.height)+1-(W<=800?sR():sRdf()))*(H*.35+lr.height))/(H*.45));gl+=(gT-gl)*.22}else gl+=(0-gl)*.2;
  const gb=mode==='badge'&&gReady?illus():null,ge=gb?sm(clamp((H*1.05-gb.y)/(H*.55))):0,sa=mode==='badge'?gl*(1-ge):0;
+ /* phones: move the hero particles by the same amount as the photo, so they don't trail behind it while scrolling */
+ if(mode==='portrait'&&mqMob.matches){const d=lastPY===null?0:b.y-lastPY;if(d)for(let i=0;i<N;i++)Y[i]+=d;lastPY=b.y}else lastPY=null;
  /* hero drift: follows the cursor anywhere except over the figure, where it returns to zero so particles and photo stay aligned */
- const fu=(mx-b.x)/b.w,fv=(my-b.y)/b.h,onFig=fv>0&&fv<1&&(fv<.52?fu>.25&&fu<.75:fu>0&&fu<1),drift=mode==='portrait'&&mx>-900&&!onFig&&!reduce;
+ const fu=(mx-b.x)/b.w,fv=(my-b.y)/b.h,onFig=fv>0&&fv<1&&(fv<.52?fu>.25&&fu<.75:fu>0&&fu<1),drift=mode==='portrait'&&mx>-900&&!onFig&&!reduce&&!coarse;
  psx+=((drift?(mx/W-.5)*2*CUR_SHIFT:0)-psx)*.06;psy+=((drift?(my/H-.5)*2*CUR_SHIFT:0)-psy)*.06;
  ctx.clearRect(0,0,W,H);ctx.globalAlpha=Math.min(1,alpha)*gj*(1-.7*sa);
  /* scatter = scroll scatter (portrait) + a burst each time a new shape is built (journey stages, contact portrait), both scaled by SCAT */
@@ -547,7 +550,7 @@ gsap.ticker.add(()=>{cogTheme();applyTheme(); if(INTRO&&!INTRO.done&&(!INTRO.beg
  /* phone journey: only while a new shape is re-forming, the particles fly out over the whole screen and then gather into it */
  const jbU=isS&&ph&&!reduce?clamp((now-burstT)/800):1,jb=jbU<1?Math.sin(Math.PI*Math.pow(jbU,.6))*.8:0;
  const blueCount=heroParticles?Math.floor(drawN*.08):bd?Math.floor(drawN*.05):drawNP;
- for(let g=0;g<2;g++){ctx.fillStyle=g?(th.l>.5?'#111':'#eeeef2'):PUR;const z=bd?(ph?1.4:1.9):heroParticles?(g?1.2:1.5):(g?1.8:2.2),i1=g?drawN:blueCount;
+ for(let g=0;g<2;g++){ctx.fillStyle=g?(th.l>.5?'#111':'#eeeef2'):PUR;const z=bd?(ph?1.7:1.9):heroParticles?(ph?(g?1.5:1.8):g?1.2:1.5):(g?1.8:2.2),i1=g?drawN:blueCount;
   for(let i=g?blueCount:0;i<i1;i++){let tx,ty;if(rot){const dx=(TU[i]-.5)*b.w,dy=(TV[i]-.5)*b.h;tx=cx0+dx*cr-dy*sr;ty=cy0+dx*sr+dy*cr}else{tx=b.x+TU[i]*b.w;ty=b.y+TV[i]*b.h}
    if(gb){tx+=(gb.x+TU2[i]*gb.w-tx)*ge;ty+=(gb.y+TV2[i]*gb.h-ty)*ge}
    const ox=RX[i]*sx,oy=RY[i]*sy;
@@ -556,7 +559,7 @@ gsap.ticker.add(()=>{cogTheme();applyTheme(); if(INTRO&&!INTRO.done&&(!INTRO.beg
    if(jb>.001){tx+=(b.x+b.w/2+RX[i]*W*.3-tx)*jb;ty+=(b.y+b.h/2+RY[i]*H*.16-ty)*jb}
    if(jt){tx+=SIN[(a1+P1[i])&1023]*jt;ty+=SIN[(a2+P2[i]+256)&1023]*jt}
    let xi=X[i]+=(tx-X[i])*k,yi=Y[i]+=(ty-Y[i])*k;
-   if(hit){const dx=xi-mx,dy=yi-my,d2=dx*dx+dy*dy;/* gentle ripple and swirl around the cursor, reaching past the photo reveal */if(!reduce&&d2<CUR_R*CUR_R){const d=Math.sqrt(d2)||1,q=1-d/CUR_R,w=q*(1+.35*Math.sin(d*.06-T*5));xi=X[i]+=(dx*3*w-dy*2*q)/d;yi=Y[i]+=(dy*3*w+dx*2*q)/d}if(d2<9000){const d=Math.sqrt(d2)||1,f=(1-d/95)*7;xi=X[i]+=dx/d*f;yi=Y[i]+=dy/d*f}}
+   if(hit){const dx=xi-mx,dy=yi-my,d2=dx*dx+dy*dy;/* gentle ripple and swirl around the cursor, reaching past the photo reveal */if(!reduce&&!coarse&&d2<CUR_R*CUR_R){const d=Math.sqrt(d2)||1,q=1-d/CUR_R,w=q*(1+.35*Math.sin(d*.06-T*5));xi=X[i]+=(dx*3*w-dy*2*q)/d;yi=Y[i]+=(dy*3*w+dx*2*q)/d}if(d2<9000){const d=Math.sqrt(d2)||1,f=(1-d/95)*7;xi=X[i]+=dx/d*f;yi=Y[i]+=dy/d*f}}
    if(xi>-4&&xi<W&&yi>-4&&yi<H)ctx.fillRect(xi,yi,z,z)}}
   if(mode&&OV[mode]&&alpha>.05){ctx.globalAlpha=Math.min(1,alpha)*gj*Math.min(1,(now-modeT)/1100);OV[mode](b,T)}});
 /* pre-sample every target while idle so the first visit to a phase never hitches */
@@ -569,7 +572,7 @@ function split(el){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns
 const reveal=el=>{if(!reduce)gsap.fromTo(el.querySelectorAll('.w'),{opacity:.15},{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:el,start:'top 80%',end:'bottom 45%',scrub:true}})};
 /* hold the screen once the particle name has formed; created before the later triggers so they include the pin spacing */
 const NAME_PAUSE=.8;/* extra scroll, in screen heights */
-if(!reduce)ScrollTrigger.create({trigger:'#marq',start:'top top',end:()=>'+='+innerHeight*NAME_PAUSE,pin:true,invalidateOnRefresh:true});
+if(!reduce&&mqD.matches)ScrollTrigger.create({trigger:'#marq',start:'top top',end:()=>'+='+innerHeight*NAME_PAUSE,pin:true,invalidateOnRefresh:true});
 $$('#lead,[data-split]').forEach(split);reveal($('#lead'));
 
 /* chrome: ticks, clock, menu */
