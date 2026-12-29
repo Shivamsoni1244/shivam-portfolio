@@ -1,0 +1,30 @@
+#rail{display:none}
+@media (forced-colors:none){
+ html.has-rail{scrollbar-width:none}
+ html.has-rail::-webkit-scrollbar{display:none;width:0}
+ .has-rail #rail{display:block;position:fixed;right:0;top:max(12svh,72px);bottom:max(9svh,36px);width:36px;z-index:52;touch-action:none;user-select:none;cursor:ns-resize;border-radius:24px}
+ #rail canvas{width:100%;height:100%;display:block;pointer-events:none}
+ #rail span{position:absolute;right:100%;transform:translateY(-50%);padding:.55rem .8rem;background:#15141f;color:#f2f2fa;border:1px solid #8774ff80;border-radius:30px;font:500 11px ui-monospace,monospace;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .16s}
+ #rail:is(.drag,:focus-visible) span{opacity:1}
+ .menu-open #rail,body:has(#ld) #rail{visibility:hidden}
+ @media(hover:hover){#rail:hover span{opacity:1}}
+ @media(max-width:800px){.has-rail #rail{width:18px;top:15svh;bottom:15svh}}
+}
+
+/* Keep the rail outside the moving viewport, including mid-panel. */
+.has-rail{--rail-space:44px}
+.has-rail #work{clip-path:inset(0 var(--rail-space) 0 0)}
+.has-rail .panel>*{min-width:0;overflow-wrap:anywhere}
+.has-rail .panel{padding-right:max(clamp(1.2rem,6vw,6rem),var(--rail-space))}
+.has-rail #rail span{position:fixed;left:clamp(1rem,3vw,3rem);right:auto;top:calc(2.35rem + env(safe-area-inset-top,0px));background:var(--bg);color:var(--fg);padding:.45rem .65rem}
+body:has(#rail:is(.drag,:focus-visible)) #top>a{visibility:hidden}
+@media(hover:hover){body:has(#rail:hover) #top>a{visibility:hidden}}
+@media(max-width:800px){
+ .has-rail{--rail-space:26px}
+ .has-rail :is(#about,#uni,#edu,#contact,.stage){padding-right:max(26px,6vw)}
+ .has-rail :is(.hi,.tabs,.jtop){right:max(26px,6vw)}
+}
+@media(any-pointer:coarse) and (prefers-reduced-motion:no-preference){
+ html.touch-portraits :is(#pf,#cp){touch-action:pinch-zoom;pointer-events:auto;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+ html.touch-portraits :is(#pf,#cp) img{pointer-events:none}
+}

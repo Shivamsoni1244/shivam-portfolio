@@ -23,7 +23,7 @@
 <meta name="twitter:description" content="Portfolio of Shivam Soni, an aspiring AI engineer and Python developer in Indore, featuring projects and skills in machine learning, generative AI and agentic AI.">
 <meta name="twitter:image" content="https://shivam-portfolio.shubhsoni1244.workers.dev/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;600;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;600;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--bg:rgb(10,10,10);--fg:rgb(242,242,244);--mut:rgb(140,140,150);--line:rgba(255,255,255,.14);--acc:#6a5af9;color-scheme:dark;box-sizing:border-box}
 *,*::before,*::after{box-sizing:inherit;margin:0}
@@ -47,9 +47,7 @@ main{position:relative;z-index:2}
 #menu a{font-size:clamp(2.6rem,9vw,8rem);font-weight:800;letter-spacing:-.05em;line-height:1.05}#menu a:hover{color:var(--acc)}
 #fab{position:fixed;right:1.4rem;bottom:1.4rem;width:52px;height:52px;border-radius:50%;background:var(--acc);border:0;color:#fff;z-index:60;cursor:pointer;opacity:0;visibility:hidden;font-size:1.2rem}
 
-#ticks{position:fixed;right:0;top:0;bottom:0;display:flex;flex-direction:column;justify-content:space-between;padding:14vh 0;z-index:40;pointer-events:none}
-#ticks i{display:block;width:10px;height:1px;background:var(--mut);transition:width .3s,background .3s}#ticks i.on{width:24px;background:var(--fg)}
-@media(max-width:800px){#ticks{display:none}}
+
 /* gate */
 /* intro: particle loader. Runs once when the site opens, then is removed from the DOM (it can never restart on in-page navigation) */
 #ld{position:fixed;inset:0;background:#0a0a0a;color:#f2f2f4;z-index:100;overflow:hidden;touch-action:none;overscroll-behavior:none}
@@ -73,12 +71,12 @@ h2,h3{font-weight:600;letter-spacing:-.04em;line-height:1}
 .hi p{margin:1.4rem 0 1.8rem;color:var(--mut);font-size:.98rem}.hi .btns{display:flex;gap:1.4rem;align-items:center;flex-wrap:wrap}
 .geo{position:absolute;left:clamp(1.2rem,3vw,3rem);bottom:26vh;display:flex;gap:1rem;align-items:center;font-size:.85rem;color:var(--mut)}.geo b{color:var(--fg);font-weight:600}
 .globe{width:64px;height:64px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.55) 1px,transparent 1.6px) 0 0/6px 6px;border:1px solid var(--line);-webkit-mask-image:radial-gradient(circle at 40% 40%,#000 30%,rgba(0,0,0,.3));mask-image:radial-gradient(circle at 40% 40%,#000 30%,rgba(0,0,0,.3))}
-@media(max-width:800px){#pf{left:50%;translate:-50% 0;top:auto;bottom:calc(8vh + 12.6rem);height:min(46svh,calc(92svh - 17.6rem));touch-action:none;overscroll-behavior:contain;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}#pf img{pointer-events:none}.hi{left:1.2rem;right:1.2rem;width:auto;bottom:8vh}.hi h1{font-size:clamp(2rem,9vw,2.8rem)}.hi p{display:none}.hi .btns{margin-top:1.4rem}.geo{display:none}}
+@media(max-width:800px){#pf{left:50%;translate:-50% 0;top:auto;bottom:calc(8vh + 12.6rem);height:min(46svh,calc(92svh - 17.6rem));touch-action:pan-y pinch-zoom;overscroll-behavior:auto;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}#pf img{pointer-events:none}.hi{left:1.2rem;right:1.2rem;width:auto;bottom:8vh}.hi h1{font-size:clamp(2rem,9vw,2.8rem)}.hi p{display:none}.hi .btns{margin-top:1.4rem}.geo{display:none}}
 /* marquee */
-#marq{height:100svh;padding:0}
+#marq{height:69svh;padding:0}
 #marq .row{position:absolute;left:clamp(1.2rem,6vw,6rem);right:clamp(1.2rem,6vw,6rem);bottom:12vh;display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:1.2rem}
 #marq .row b{font:600 .72rem 'JetBrains Mono';letter-spacing:.12em;color:var(--fg)}
-@media(max-width:800px){#marq .row{bottom:19vh}}
+@media(max-width:800px){#marq .row{bottom:10svh}}
 /* hero hint: invites people to play with the particle portrait, fades after the first touch / hover */
 .hint{position:absolute;left:calc(24vw + 1rem);top:17svh;z-index:6;pointer-events:none;max-width:15rem;font-size:.74rem;line-height:1.6;color:#fff;opacity:0;animation:hintIn 1s ease 1.2s forwards;transition:opacity .6s}
 .hint .ht{display:none}.hint .hd,.hint .ht{background:linear-gradient(90deg,#fff 0%,rgba(255,255,255,.4) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
@@ -105,7 +103,7 @@ h2,h3{font-weight:600;letter-spacing:-.04em;line-height:1}
 .stat em{position:relative;font:600 clamp(1.8rem,3.4vw,3.2rem)/1 'Inter Tight';font-style:normal;letter-spacing:-.04em;display:block}
 .stat span{position:relative;display:block;margin-top:.6rem;color:var(--mut);font-size:.92rem;line-height:1.3}
 @media(min-width:801px){.abt .badge{margin:0 auto;align-self:center}}
-@media(max-width:800px){.stat u{height:4.2rem}.stats{grid-template-columns:1fr 1fr}.abt{flex-direction:column-reverse}}
+@media(max-width:800px){.stat u{height:4.2rem}.stats{grid-template-columns:1fr 1fr}.abt{flex-direction:column-reverse}.abt .badge{align-self:center}}
 /* journey */
 #journey{height:100svh;padding:0;overflow:hidden}
 .jtop{position:absolute;top:12vh;left:clamp(1.2rem,6vw,6rem);right:clamp(1.2rem,6vw,6rem);display:flex;justify-content:space-between;z-index:3}
@@ -173,10 +171,126 @@ footer{position:relative;z-index:2;padding:1.2rem clamp(1.2rem,6vw,6rem) 4.9rem;
 @media(prefers-reduced-motion:reduce){.w{opacity:1}}
 </style>
 <noscript><style>#ld{display:none}</style></noscript>
-</head>
+<style>#dismiss,.choices button{font:inherit;font-size:.9rem;cursor:pointer;color:inherit;background:transparent;border:1px solid #8887;border-radius:3rem;padding:.7rem 1.1rem}
+#dismiss{position:absolute;right:4vw;top:5rem;color:white;z-index:110}
+#ld{user-select:none;cursor:crosshair}
+#ld .play{position:absolute;bottom:max(5vh,1rem);width:100%;text-align:center;font-size:.67rem;color:#aaa6ba}
+#ld .play::before{content:"Move through the dots · Click to ripple"}
+@media(pointer:coarse){#ld .play::before{content:"Drag through the dots · Tap to ripple"}}
+@media(pointer:fine) and (prefers-reduced-motion:no-preference){
+ html.particle-pointer,html.particle-pointer *{cursor:none!important}
+ #cur{width:7px;height:7px;background:#fff;mix-blend-mode:difference;z-index:500}
+ #cur::before{content:"";position:absolute;inset:-5px;border:1px solid #fff8;border-radius:50%;transition:transform .18s}
+ #cur.hot::before{transform:scale(1.55)}
+}
+@media(max-width:800px) and (prefers-reduced-motion:no-preference){
+ #contact #cp{display:block;position:relative;right:auto;height:auto;width:min(65vw,275px);align-self:center;margin-bottom:1.5rem}
+}
+#dismiss{top:1.5rem}
+.menu-open{overflow:hidden}
+.choices{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;margin-top:1.5rem}
+.choices button:hover,#dismiss:hover{background:var(--acc);color:white}
+.tab{background:none;border:none;text-align:left;padding:.6rem 0;cursor:pointer;min-height:44px;font:inherit}
+.tab.on,.tab:hover{color:var(--acc)}
+.tab.on i:after{background:var(--acc)}
+
+#fab{display:none}
+@media(min-width:801px){#pf{left:39%;translate:-50% 0;height:min(84svh,44vw)}.hint{left:4vw;top:20vh;max-width:14vw}.hi{width:37vw;bottom:17vh}.stage .word{font-size:min(7vw,12vh)}}
+@media(max-width:800px){.tabs{gap:5px;bottom:3svh}.tab span{display:block}.tab.on span{color:var(--acc)}.tab i{margin-bottom:.35rem}.panel.intro{padding-bottom:2rem}.stage{padding-bottom:15svh}#illus{height:27svh}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#pf img,#cp img{mask-image:none!important;-webkit-mask-image:none!important}#px,#marq,#badge,.hint,#cur,.cue{display:none!important}#journey{padding-top:5rem}.stage{inset:auto}.panel{padding-block:4rem}}
+</style>
+<style>
+@media(max-width:1320px){#top .c{display:none}#top{grid-template-columns:1fr auto}}
+@media(max-width:800px){.hint{bottom:auto;top:11svh}.stage .word{font-size:min(11vw,6svh)}.stage p{font-size:clamp(.8rem,1.8svh,.95rem)}}
+@media(max-height:730px) and (max-width:800px){.hint{display:none}#illus{height:22svh;top:16svh}.jtop{top:12svh}.stage .chips{margin-top:.55rem}.stage p{margin-top:.6rem}.stage{padding-bottom:14svh}}
+@media(max-height:550px){.jtop,.hint,#illus,.cue{display:none}#menu a{font-size:9svh}.stage{width:100%;padding-bottom:12svh}.stage .word{font-size:8svh}.tabs{bottom:1svh}.hi p{display:none}#pf{height:47svh}.hi{bottom:3svh}.hi h1{font-size:min(6vw,7svh)}}
+@media(max-height:550px) and (max-width:800px){#pf{bottom:32svh}}
+#cur{opacity:0;transition:opacity .15s,scale .18s}
+</style><link rel="stylesheet" href="rail.css">
+<style>
+@media(max-width:600px), (pointer:coarse) and (max-height:500px) and (max-width:1000px){
+ #contact #cp{display:none}
+ #contact .cwrap{max-width:100%}
+}
+</style>
+<style>
+/* Phone portrait: reserve the text and navigation first, then fit the canvas. */
+@media(max-width:600px) and (min-height:551px) and (prefers-reduced-motion:no-preference){
+ #journey{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;grid-template-columns:minmax(0,1fr);height:100dvh!important;max-height:100dvh!important;padding:calc(max(78px,12svh) + env(safe-area-inset-top,0px)) 6vw max(8px,env(safe-area-inset-bottom,0px));gap:clamp(8px,1.65svh,16px)}
+ #journey .jtop,#journey #illus,#journey .stage,#journey .tabs{position:relative;inset:auto;width:100%;min-width:0}
+ #journey .jtop{grid-row:1;font-size:clamp(.58rem,2.8vw,.72rem)}
+ #journey #illus{grid-row:2;height:100%;min-height:0}
+ #journey .stage{grid-area:3/1;padding:0;justify-content:flex-start;align-self:start}
+ #journey .stage .word{font-size:min(11.6vw,5.9svh);line-height:1}
+ #journey .stage p{font-size:clamp(.88rem,2.16svh,1.125rem);line-height:1.52;margin-top:12px}
+ #journey .chips{gap:6px;margin-top:13px}
+ #journey .chips span{font-size:clamp(.65rem,3.1vw,.75rem);padding:.34rem .68rem}
+ #journey .tabs{grid-row:4;gap:6px}
+ #journey .tab{padding:.45rem 0;min-height:44px}
+ #journey .tab i{margin-bottom:9px}
+}
+@media(max-width:600px) and (min-height:551px) and (max-height:670px) and (prefers-reduced-motion:no-preference){
+ #journey{gap:6px;padding-top:74px}
+ #journey .stage p{margin-top:8px;font-size:.81rem;line-height:1.38}
+ #journey .chips{margin-top:9px}
+}
+</style><style>
+@media(max-width:600px),(pointer:coarse) and (max-height:500px) and (max-width:1000px){
+ #cur{display:none!important}
+ html.particle-pointer,html.particle-pointer *{cursor:revert!important}
+}
+</style><style>@media (max-width:600px), (pointer:coarse) and (max-height:500px) and (max-width:1000px){
+ #contact{min-height:calc(100dvh - 4.5rem);justify-content:center;padding-block:calc(84px + env(safe-area-inset-top,0px)) 14px}
+ #contact .ot{font-size:clamp(3.25rem,min(17vw,8.7svh),5rem);line-height:.92}
+ #contact .csub{font-size:1rem;margin-top:16px}
+ #contact .clead{font-size:.94rem;line-height:1.42;margin-top:10px}
+ #contact .cgrid{gap:7px;margin-top:16px}
+ #contact .ci{padding:7px 10px;border-radius:14px;min-height:44px}
+ #contact .ib{width:34px;height:34px}
+ #contact .ct{gap:1px}
+ #contact .ct .mono{font-size:.625rem}
+ #contact .cbtns{gap:8px;margin-top:14px}
+ #contact .btn{padding:0 12px;font-size:.9rem;min-height:44px;justify-content:center;align-items:center;display:inline-flex}
+ #contact .cbase{margin-top:12px;font-size:.645rem}
+ footer.mono{gap:4px 12px;padding-block:10px max(15px,env(safe-area-inset-bottom,0px));font-size:.625rem;letter-spacing:.065em;border-top:1px solid var(--line)}
+}
+@media(max-width:600px) and (max-height:790px){
+ #contact .csub{font-size:.91rem;margin-top:10px}
+ #contact .clead{font-size:.875rem;line-height:1.36;margin-top:7px}
+ #contact .ci{padding-block:4px}
+ #contact .cgrid,#contact .cbtns,#contact .cbase{margin-top:9px}
+ #contact .cgrid{gap:5px}
+}
+@media(max-width:600px) and (max-height:705px), (pointer:coarse) and (max-height:500px) and (max-width:1000px){
+ #contact .cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #contact .ci{gap:6px;padding:4px 7px}
+ #contact .ib{width:26px;height:26px}
+ #contact .ib svg{width:15px;height:15px}
+ #contact .ct b{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ #contact .ct .mono{font-size:.72rem;letter-spacing:.04em;color:var(--fg)}
+}
+@media(pointer:coarse) and (max-height:500px) and (min-width:601px) and (max-width:1000px){
+ #contact{padding:80px 5vw 8px;min-height:0}
+ #contact .cwrap{display:grid;grid-template-columns:1fr 1fr;gap:8px 24px}
+ #contact .ot,#contact .csub,#contact .clead{grid-column:1;margin:0}
+ #contact .cgrid,#contact .cbtns,#contact .cbase{grid-column:2;margin:0}
+ #contact .cgrid{grid-row:1}
+ #contact .cbtns{grid-row:2}
+ #contact .cbase{grid-row:3}
+ #contact .clead{font-size:.8rem}
+ #contact .ot{font-size:2.8rem}
+}
+@media(max-width:600px) and (max-height:620px){
+ #contact .cbase,footer.mono span:last-child{display:none}
+ #contact .btn{font-size:.83rem;padding-inline:9px}
+ #contact .csub{font-size:.85rem}
+ #contact{padding-bottom:6px}
+ footer.mono{padding-block:6px max(10px,env(safe-area-inset-bottom,0px))}
+}
+</style></head>
 <body>
 <a class="skip" href="#about">Skip to content</a>
-<div id="ld" role="progressbar" aria-label="Loading portfolio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><canvas id="ldc" aria-hidden="true"></canvas><div class="glow"></div><div class="top mono"><span>Shivam Soni · Aspiring AI Engineer</span><span>Indore, IN</span></div><div class="mid"><span class="cap mono" id="ldcap">Gathering points</span></div></div>
+<div id="ld" role="progressbar" aria-label="Portfolio intro animation" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><canvas id="ldc" aria-hidden="true"></canvas><div class="glow"></div><div class="top mono"><span>Shivam Soni · Aspiring AI Engineer</span><span>Indore, IN</span></div><div class="mid"><span class="cap mono" id="ldcap">Gathering points</span></div><div class="play mono" aria-hidden="true"></div></div>
 <script>
 /* ===== Intro loader: particle-generated percentage =====
    Self-contained: starts the moment it is parsed (it does not wait for GSAP/Lenis to download) and is clock-driven,
@@ -190,32 +304,34 @@ footer{position:relative;z-index:2;padding:1.2rem clamp(1.2rem,6vw,6rem) 4.9rem;
 const ld=document.getElementById('ld');if(!ld)return;
 const intro=window.__intro={p:0,ready:false,done:false,beginCalled:false,begin:null,finish:null};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,
-  DUR=reduce?1800:5200,   /* 0 -> 100 */
-  HOLD=reduce?200:400,    /* 100% stays stable before the site is revealed */
+  DUR=reduce?1:5200,   /* 0 -> 100 */
+  HOLD=reduce?0:400,    /* 100% stays stable before the site is revealed */
   GRACE=500,              /* max extra wait if the site is not ready yet: the loader never waits indefinitely */
-  EXIT=reduce?450:800;    /* cross-fade into the hero. Total with everything ready: DUR+HOLD+EXIT = 6.4 s (about 6.6 s after navigation start) */
+  EXIT=reduce?1:800;
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 if(!location.hash)scrollTo(0,0);
 /* nothing behind the loader can be scrolled while it is up */
-const stop=e=>e.preventDefault(),KEYS={' ':1,PageUp:1,PageDown:1,Home:1,End:1,ArrowUp:1,ArrowDown:1},key=e=>{if(KEYS[e.key])e.preventDefault()};
+const stop=e=>e.preventDefault(),KEYS={' ':1,PageUp:1,PageDown:1,Home:1,End:1,ArrowUp:1,ArrowDown:1},key=e=>{if(KEYS[e.key]||e.key==='Tab')e.preventDefault();
+ if(!e.repeat&&(e.key===' '||e.key==='Enter'))pulse(cx,cy)};
 ['wheel','touchmove'].forEach(t=>ld.addEventListener(t,stop,{passive:false}));addEventListener('keydown',key);
 const cv=document.getElementById('ldc'),ctx=cv.getContext('2d'),capEl=document.getElementById('ldcap'),glow=ld.querySelector('.glow'),mid=ld.querySelector('.mid');
 const clamp=v=>v<0?0:v>1?1:v,sm=v=>v*v*(3-2*v),easeOut=v=>1-Math.pow(1-v,3),easeIO3=v=>v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2;
 /* simulated progress: time (0..1 of DUR) -> percent. Short slow stretches around 20 / 50 / 80 let each stage be seen and read. */
-const PK=[[0,0],[.16,17],[.25,22],[.46,46],[.57,54],[.73,78],[.83,83],[.95,98],[1,100]];
+const PK=[[0,0],[.22,21],[.44,46],[.72,77],[.875,91],[.95,97],[1,100]];
 function prog(u){for(let i=1;i<PK.length;i++){const a=PK[i-1],b=PK[i];if(u<=b[0])return a[1]+(b[1]-a[1])*((u-a[0])/(b[0]-a[0]))}return 100}
 /* assembly strength vs percent: 20% = first shapes appear, 50% = clearly readable, 80% = most particles placed, 100% = all placed */
-const AP=[[0,0],[10,.03],[20,.2],[50,.58],[80,.9],[100,1]];
+const AP=[[0,.04],[10,.4],[20,.58],[50,.76],[80,.94],[100,1]];
 function asm(p){for(let i=1;i<AP.length;i++){const a=AP[i-1],b=AP[i];if(p<=b[0])return a[1]+(b[1]-a[1])*((p-a[0])/(b[0]-a[0]))}return 1}
 /* particles: one set of typed arrays, no per-frame allocation. Colours: white, violet, site purple. */
-const SMALL=innerWidth<800,N=SMALL?4200:5200,R0=Math.random,
+const phone=matchMedia('(max-width:600px), (pointer:coarse) and (max-height:500px) and (max-width:1000px)');
+const SMALL=innerWidth<=800,N=SMALL?4800:10000,R0=Math.random,
  X=new Float32Array(N),Y=new Float32Array(N),VX=new Float32Array(N),VY=new Float32Array(N),HX=new Float32Array(N),HY=new Float32Array(N),
  TX=new Float32Array(N),TY=new Float32Array(N),U=new Float32Array(N),DL=new Float32Array(N),SZ=new Float32Array(N),SX=new Float32Array(N),SY=new Float32Array(N),
  PH=new Uint16Array(N),CL=new Uint8Array(N),LV=new Uint8Array(N),SIN=new Float32Array(1024),
  COL=['#eeeef2','#9b8cff','#6a5af9'],ALV=[.26,.5,.76,1],LST=[[],[],[]];
 for(let i=0;i<1024;i++)SIN[i]=Math.sin(i/1024*6.283185);
 for(let i=0;i<N;i++){const r=R0();CL[i]=r<.5?0:r<.78?1:2;LST[CL[i]].push(i);
-  HX[i]=R0()*1.3-.15;HY[i]=R0()*1.3-.15;U[i]=R0();DL[i]=R0();PH[i]=R0()*1024|0;SZ[i]=CL[i]===2?2.2:1.8}
+  HX[i]=R0()*1.3-.15;HY[i]=R0()*1.3-.15;U[i]=R0();DL[i]=R0();PH[i]=R0()*1024|0;SZ[i]=SMALL?(CL[i]?1.8:1.5):(CL[i]?1.5:1.2)}
 /* number -> target coordinates. Glyph pixels are listed column by column, and each particle owns a fixed horizontal rank (U), so when the
    number changes a particle stays in roughly the same part of the screen and only slides to the new shape: digits morph instead of reshuffle. */
 const FS=120,OW=420,OH=170,oc=document.createElement('canvas');oc.width=OW;oc.height=OH;
@@ -238,24 +354,64 @@ let rzr=0;const onRz=()=>{cancelAnimationFrame(rzr);rzr=requestAnimationFrame(fi
 /* readiness of what the hero needs (fonts, photo). Bounded: a slow or blocked request can never hold the loader up. */
 let assets=false;const to=ms=>new Promise(r=>setTimeout(r,ms));
 Promise.all([Promise.race([document.fonts?document.fonts.ready:0,to(2500)]),Promise.race([new Promise(r=>{const im=new Image();im.onload=im.onerror=r;im.src='photo.webp'}),to(2500)])]).then(()=>{assets=true},()=>{assets=true});
+// A staggered wave releases the old glyph before settling at the next one.
+const fromX=new Float32Array(N),fromY=new Float32Array(N);
+const beats=[0,9,18,27,38,48,58,69,78,87,94,100];
+let beat=0;
 let shown=-1,shownT=-1e9,lastC='';
-const K=.06,DAMP=.74,SWL=.0024,DRF=.03,TET=.0006;
+// One reusable wave. Events update coordinates only, the canvas loop does the drawing.
+let px=0,py=0,activeAt=-Infinity,wx=0,wy=0,waveAt=-Infinity;
+function pulse(x,y){wx=x;wy=y;waveAt=performance.now()}
+function point(e){px=e.clientX;py=e.clientY;activeAt=performance.now()}
+ld.addEventListener('pointermove',point);
+ld.addEventListener('pointerdown',e=>{point(e);pulse(px,py)});
+ld.addEventListener('pointerleave',()=>activeAt=-Infinity);
+const K=.025,DAMP=.65,SWL=.0024,DRF=.03,TET=.0006;
 function tick(pr,f,now,ex){
   const a=asm(pr),fl=Math.floor(pr);
-  /* the number being drawn changes at most ~7 times a second so each digit has time to take shape; always exact at 100 */
-  if(fl!==shown&&(shown<0||pr>=100||now-shownT>=140)){shown=pr>=100?100:fl;shownT=now;setTarget(shown+'%');ld.dataset.pct=shown;if(shown%10===0||shown===100)ld.setAttribute('aria-valuenow',shown);
+  while(beat<beats.length-1&&pr>=beats[beat+1])beat++;
+  if(shown!==beats[beat]){
+    fromX.set(X);fromY.set(Y);
+    shown=beats[beat];shownT=now;setTarget(shown+'%');
+    ld.dataset.pct=shown;ld.setAttribute('aria-valuenow',shown);
     const c=shown>=100?'Ready':a<.3?'Gathering points':'Forming structure';if(c!==lastC){lastC=c;capEl.textContent=c}}
   glow.style.opacity=(clamp(.1+.9*a*a)*(1-clamp(ex*1.6))).toFixed(3);glow.style.scale=1+ex*.5;
   if(ex>0){mid.style.opacity=1-clamp((ex-.05)/.4)}
-  const dm=Math.pow(DAMP,f),tt=reduce?0:(now*.15)|0,jt=reduce?0:(now*.21)|0,xe=easeOut(ex),fade=1-clamp(ex*1.25);
+  const follow=1-Math.pow(.36,f),dm=Math.pow(DAMP,f),tt=reduce?0:(now*.15)|0,jt=reduce?0:(now*.21)|0,xe=easeOut(ex),fade=1-clamp(ex*1.25);
+  const dotScale=phone.matches ? .68 : 1;
+  const age=(now-shownT)/(shown===100?240:260);
+  const strength=(1-clamp((now-activeAt)/650))*fade;
+  const reach=Math.min(115,W*.19),wave=clamp((now-waveAt)/850);
+  const radius=wave*Math.min(W*.76,H*.75),band=reach*.46;
   /* physics */
   for(let i=0;i<N;i++){
     const w=sm(clamp((a-DL[i]*.6)/.4)),iw=1-w;
     if(reduce){const px=w>.5?TX[i]:HX[i]*W,py=w>.5?TY[i]:HY[i]*H;X[i]=px;Y[i]=py}
-    else{const dx=TX[i]-X[i],dy=TY[i]-Y[i],sw=w*iw*SWL;
+    else{
+      const u=ex?1:sm(clamp((age-.24*DL[i]-.11*U[i])/.65));
+      const arc=4*u*(1-u)*fpx*(.025+.135*DL[i]);
+      const angle=(PH[i]+beat*163+(u*240|0))&1023;
+      const dx=fromX[i]+(TX[i]-fromX[i])*u+arc*SIN[angle]-X[i];
+      const dy=fromY[i]+(TY[i]-fromY[i])*u+arc*SIN[(angle+256)&1023]-Y[i];
+      const sw=w*iw*SWL;
       let ax=dx*K*w-dy*sw+SIN[(tt+PH[i])&1023]*DRF*iw+(HX[i]*W-X[i])*TET*iw,
           ay=dy*K*w+dx*sw+SIN[(tt+PH[i]+256)&1023]*DRF*iw+(HY[i]*H-Y[i])*TET*iw;
-      VX[i]=(VX[i]+ax*f)*dm;VY[i]=(VY[i]+ay*f)*dm;X[i]+=VX[i]*f;Y[i]+=VY[i]*f}
+      if(strength>0){
+        const u=X[i]-px,v=Y[i]-py,d2=u*u+v*v;
+        if(d2<reach*reach){
+          const dist=Math.sqrt(d2)||1;
+          const force=(1-dist/reach)**2*strength*(w?3.8:1.3)/dist;
+          ax+=(u-.38*v)*force;ay+=(v+.38*u)*force;
+        }
+      }
+      if(wave<1){
+        const u=X[i]-wx,v=Y[i]-wy,dist=Math.sqrt(u*u+v*v)||1;
+        const q=1-Math.abs(dist-radius)/band;
+        if(q>0){const force=q*q*(1-wave)*fade*4/dist;ax+=u*force;ay+=v*force}
+      }
+      VX[i]=(VX[i]+ax*f)*dm;VY[i]=(VY[i]+ay*f)*dm;
+      const settle=w*follow;
+      X[i]+=dx*settle+VX[i]*f;Y[i]+=dy*settle+VY[i]*f}
     LV[i]=Math.min(3,(.12+.9*w)*4|0)}
   /* draw: 3 colours x 4 opacity levels, one fillRect per particle, no per-particle state changes */
   ctx.clearRect(0,0,W,H);
@@ -263,31 +419,35 @@ function tick(pr,f,now,ex){
     for(let lv=0;lv<4;lv++){ctx.globalAlpha=ALV[lv]*fade;if(ctx.globalAlpha<.01)continue;
       for(let j=0;j<L.length;j++){const i=L[j];if(LV[i]!==lv)continue;
         const d=DL[i],push=1+xe*(.4+d*1.6),sh=reduce?0:SIN[(jt+PH[i])&1023]*.6*(a>.99?1:0),x=cx+(X[i]-cx)*push+sh,y=cy+(Y[i]-cy)*push+(reduce?0:SIN[(jt+PH[i]+256)&1023]*.6*(a>.99?1:0));
-        if(x<-6||x>W+6||y<-6||y>H+6)continue;const s=SZ[i];ctx.fillRect(x-s/2,y-s/2,s,s)}}}
+        if(x<-6||x>W+6||y<-6||y>H+6)continue;const s=SZ[i]*dotScale;ctx.fillRect(x-s/2,y-s/2,s,s)}}}
+  if(wave<1){
+    ctx.globalAlpha=.65*(1-wave)*fade;ctx.strokeStyle='#b6aaff';ctx.lineWidth=1.3;
+    ctx.beginPath();ctx.arc(wx,wy,radius,0,Math.PI*2);ctx.stroke();
+  }
   if(ex>0&&!reduce){const q=clamp(ex/.7);if(q<1){ctx.globalAlpha=(1-q)*.45;ctx.strokeStyle='#6a5af9';ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(cx,cy,fpx*(.5+easeOut(q)*1.8),0,6.283);ctx.stroke()}}
   ctx.globalAlpha=1}
 let t0=0,tl=0,te=0,phase=0,scatPhase=0,raf=0;
 function end(){if(intro.done)return;intro.done=true;cancelAnimationFrame(raf);cancelAnimationFrame(rzr);removeEventListener('keydown',key);removeEventListener('resize',onRz);cache.clear();ld.remove();try{intro.finish&&intro.finish()}catch(e){}}
 function frame(now){
-  if(!t0){t0=tl=now}
+  if(reduce||location.hash){end();return}if(!t0){t0=tl=now}
   const t=now-t0,f=Math.min(2.5,(now-tl)/16.667||1);tl=now;
   if(phase<2){const u=Math.min(1,t/DUR);intro.p=u;tick(prog(u),f,now,0);
     if(t>=DUR+HOLD&&((intro.ready&&assets)||t>DUR+HOLD+GRACE)){phase=2;te=now}}
-  else{if(scatPhase===0){scatPhase=1;for(let i=0;i<N;i++){TX[i]=(R0()-0.5)*W*1.5;TY[i]=(R0()-0.5)*H*1.5}}const x=Math.min(1,(now-te)/EXIT);if(x>=0.75&&!intro.handOff){for(let i=0;i<N;i++){SX[i]=X[i];SY[i]=Y[i]}intro.scatterX=SX;intro.scatterY=SY;intro.handOff=true}ld.style.opacity=(1-easeIO3(clamp((x-.1)/.9))).toFixed(3);tick(100,f,now,x);if(x>=1){end();return}}
+  else{if(scatPhase===0){scatPhase=1;for(let i=0;i<N;i++){TX[i]=cx+(X[i]-cx)*1.65+W*(R0()-.5)*.24;TY[i]=cy+(Y[i]-cy)*1.65+H*(R0()-.5)*.24}}const x=Math.min(1,(now-te)/EXIT);if(x>=0.27&&!intro.handOff){for(let i=0;i<N;i++){const spread=1+easeOut(x)*(.4+DL[i]*1.6);SX[i]=cx+(X[i]-cx)*spread;SY[i]=cy+(Y[i]-cy)*spread}intro.scatterX=SX;intro.scatterY=SY;intro.handOff=true;intro.begin?.();if(intro.beginCalled){ld.style.visibility='hidden'}}ld.style.opacity=(1-easeIO3(clamp((x-.1)/.9))).toFixed(3);tick(100,f,now,x);if(x>=1){end();return}}
   raf=requestAnimationFrame(frame)}
 raf=requestAnimationFrame(frame);
 })();
 </script>
 <div id="cur"></div><canvas id="px" aria-hidden="true"></canvas>
 <header id="top"><a href="#hero">Shivam Soni <span class="dots">••</span></a><span class="c">Aspiring AI Engineer · Python Developer</span><div class="r"><span class="live">Open to work</span><a href="#about">About</a><a href="#work">Projects</a><a href="#contact">Contact</a><button class="pill" id="mb" aria-expanded="false">Menu <span class="dots">••</span></button></div></header>
-<nav id="menu" aria-label="Menu"><a href="#about">About</a><a href="#journey">Journey</a><a href="#work">Projects</a><a href="#uni">Skills</a><a href="#contact">Contact</a></nav>
+<nav id="menu" aria-label="Menu"><button id="dismiss">Close ×</button><a href="#about">About</a><a href="#journey">Journey</a><a href="#work">Projects</a><a href="#uni">Skills</a><a href="#contact">Contact</a></nav>
 <button id="fab" aria-label="Open menu">☰</button>
-<div id="ticks" aria-hidden="true"></div>
-<main>
+<div id="rail" role="scrollbar" aria-label="Portfolio scroll position" aria-controls="content" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><canvas aria-hidden="true"></canvas><span aria-hidden="true"></span></div>
+<main id="content">
 <section id="hero" data-theme="dark" data-mode="portrait">
  <div class="geo"><div class="globe"></div><div><b>Indore, India <span id="clk"></span></b><br>Madhya Pradesh</div></div>
  <div id="pf"><img alt="Portrait of Shivam Soni" width="720" height="703" src="photo.webp"></div>
- <p class="mono hint" id="hint" aria-hidden="true"><span class="hd">I’m made of 10,000 particles. Disturb a few.</span><span class="ht">I’m made of 10,000 particles. Swipe through a few.</span></p>
+ <p class="mono hint" id="hint" aria-hidden="true"><span class="hd">Move over the dots to reveal my portrait.</span><span class="ht">Touch the dots to reveal my portrait.</span></p>
  <div class="hi"><h1><span class="ln"><i>Hi, I’m <em class="sf">Shivam Soni.</em></i></span><span class="ln"><i>I build <em class="sf pu">intelligent</em> things with AI.</i></span></h1><p>Fourth-year B.Tech Computer Science and Engineering student. I started with Python and now build practical applications with machine learning, Generative AI and agentic workflows.</p><div class="cue" aria-hidden="true"><i></i>Scroll to experience my journey</div></div>
 </section>
 
@@ -313,7 +473,7 @@ raf=requestAnimationFrame(frame);
  <div class="stage"><div class="word">Deep Learning</div><h3>Neural networks and vision</h3><p>Neural networks and CNN architectures for computer vision, including image classification and object detection. I work with training and evaluation in TensorFlow and PyTorch.</p><div class="chips"><span>TensorFlow</span><span>PyTorch</span><span>OpenCV</span><span>YOLOv5</span></div></div>
  <div class="stage"><div class="word">Generative AI</div><h3>LLMs and AI-powered apps</h3><p>LLMs, prompt engineering, embeddings and vector databases, connected through RAG and semantic search. I work with document processing, conversational AI and LangChain.</p><div class="chips"><span>LLMs</span><span>Embeddings</span><span>RAG</span><span>ChromaDB</span><span>Whisper</span></div></div>
  <div class="stage"><div class="word">Agentic AI</div><h3>Agents and workflows</h3><p>AI agents, tool and function calling, and multi-agent orchestration with LangChain and LangGraph, including state and workflow design for research and automation.</p><div class="chips"><span>AI Agents</span><span>LangChain</span><span>Multi-agent workflows</span></div></div>
- <div class="tabs"><div class="tab"><i></i><span class="mono">01</span><b>Python</b></div><div class="tab"><i></i><span class="mono">02</span><b>Software</b></div><div class="tab"><i></i><span class="mono">03</span><b>Machine Learning</b></div><div class="tab"><i></i><span class="mono">04</span><b>Deep Learning</b></div><div class="tab"><i></i><span class="mono">05</span><b>Generative AI</b></div><div class="tab"><i></i><span class="mono">06</span><b>Agentic AI</b></div></div>
+ <div class="tabs"><button class="tab"><i></i><span class="mono">01</span><b>Python</b></button><button class="tab"><i></i><span class="mono">02</span><b>Software</b></button><button class="tab"><i></i><span class="mono">03</span><b>Machine Learning</b></button><button class="tab"><i></i><span class="mono">04</span><b>Deep Learning</b></button><button class="tab"><i></i><span class="mono">05</span><b>Generative AI</b></button><button class="tab"><i></i><span class="mono">06</span><b>Agentic AI</b></button></div>
 </section>
 
 <section id="work" data-theme="dark" data-mode="" aria-label="Selected projects">
@@ -371,27 +531,43 @@ raf=requestAnimationFrame(frame);
 <footer class="mono"><span>© 2026 Shivam Soni</span><span>Open to work · Indore, India</span></footer>
 </main>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="rail.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
 <script>
 (()=>{
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,$=s=>document.querySelector(s),$$=s=>gsap.utils.toArray(s),R=Math.random,clamp=gsap.utils.clamp(0,1);
 gsap.registerPlugin(ScrollTrigger);ScrollTrigger.config({ignoreMobileResize:true});
 let lenis=null,jST=null,wkST=null,MS=[],workTop=0,workBot=0,cogL=0;
+const phoneScreen=matchMedia('(max-width:600px), (pointer:coarse) and (max-height:500px) and (max-width:1000px)');
 const mqD=matchMedia('(min-width:801px)');
 const mqMob=matchMedia('(max-width:800px)');
 /* pinned sections: scroll to the pin START (a pinned element's own rect moves once the pin ends) */
 function dest(h){if(h==='#journey'&&jST)return jST.start;if(h==='#work'&&wkST)return wkST.start;return h}
-if(!reduce&&window.Lenis&&mqD.matches){lenis=new Lenis({lerp:.09,smoothWheel:true});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);lenis.stop();
- document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.hash.length>1){e.preventDefault();closeMenu();lenis.scrollTo(dest(a.hash),{duration:1.6})}})}
-else if(!reduce&&mqMob.matches){document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.hash.length>1){e.preventDefault();closeMenu();$(a.hash).scrollIntoView({behavior:'smooth',block:'start'})}})}
-const go=t=>lenis?lenis.scrollTo(dest(t),{duration:1.8}):$(t).scrollIntoView();
-
+function configureScroll(){
+ lenis?.destroy();lenis=null;
+ if(!reduce&&window.Lenis&&mqD.matches){
+   lenis=new Lenis({lerp:.135,smoothWheel:true});
+   lenis.on('scroll',ScrollTrigger.update);
+   if(!window.__intro.done||open)lenis.stop();
+ }
+}
+gsap.ticker.add(t=>lenis?.raf(t*1000));
+function navigate(target,instant=false){
+ const y=typeof target==='number'?target:document.querySelector(target).getBoundingClientRect().top+scrollY;
+ if(lenis)lenis.scrollTo(y,{duration:.92,immediate:instant});
+ else window.scrollTo({top:y,behavior:instant||reduce?'instant':'smooth'});
+}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]');
+ if(!a||!document.getElementById(a.hash.slice(1)))return;
+ e.preventDefault();closeMenu();navigate(dest(a.hash));
+});
 /* theme cross-fade driven by scroll */
 const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t)),th={t:0,v:0,c:0,l:-1};
 function applyTheme(){const t=Math.round(Math.max(th.v,th.c)*60)/60;th.t=t;if(th.l===t)return;th.l=t;const s=document.documentElement.style;
- s.setProperty('--bg',`rgb(${mix([10,10,10],[235,235,232],t)})`);s.setProperty('--fg',`rgb(${mix([242,242,244],[14,14,16],t)})`);s.setProperty('--mut',`rgb(${mix([140,140,150],[107,107,112],t)})`);s.setProperty('--line',`rgba(${t>.5?'0,0,0':'255,255,255'},.14)`);
+ s.setProperty('--bg',`rgb(${mix([10,10,10],[235,235,232],t)})`);s.setProperty('--fg',`rgb(${mix([242,242,244],[14,14,16],t>.46?1:0)})`);s.setProperty('--mut',`rgb(${mix([165,165,175],[85,85,92],t>.46?1:0)})`);s.setProperty('--line',`rgba(${t>.5?'0,0,0':'255,255,255'},.14)`);
  document.querySelector('meta[name=theme-color]').content=`rgb(${mix([10,10,10],[235,235,232],t)})`}
 const secs=$$('[data-theme]');
 
@@ -402,8 +578,8 @@ const secs=$$('[data-theme]');
 const CUR_SHIFT=28;/* max px the hero particles drift with the cursor */
 let psx=0,psy=0,lastPY=null;
 const CUR_R=260;/* how far (px) particles react to the cursor */
-const leadEl=document.querySelector('#lead'),SCAT=2,cv=$('#px'),ctx=cv.getContext('2d'),BASE_N=innerWidth<800?3600:9000,N=Math.round(BASE_N*1.8),BASE_NP=Math.floor(BASE_N*.22),NP=Math.floor(N*.22),coarse=matchMedia('(pointer:coarse)').matches;
-let DPR=1,W=0,H=0;const fit=()=>{DPR=Math.min(devicePixelRatio||1,innerWidth<800?1.25:1.5);W=cv.clientWidth||innerWidth;H=cv.clientHeight||innerHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0)};fit();
+const leadEl=document.querySelector('#lead'),SCAT=.86,cv=$('#px'),ctx=cv.getContext('2d'),BASE_N=innerWidth<=800?3100:6500,N=innerWidth<=800?4800:10000,BASE_NP=Math.floor(BASE_N*.22),NP=Math.floor(N*.22),coarse=matchMedia('(pointer:coarse)').matches;
+let DPR=1,W=0,H=0;const fit=()=>{DPR=Math.min(devicePixelRatio||1,innerWidth<=800?1.25:1.5,Math.sqrt(2800000/(innerWidth*innerHeight)));W=cv.clientWidth||innerWidth;H=cv.clientHeight||innerHeight;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0)};fit();
 let rzr=0;addEventListener('resize',()=>{cancelAnimationFrame(rzr);rzr=requestAnimationFrame(()=>{if(cv.clientWidth!==W||cv.clientHeight!==H)fit()})});
 const X=new Float32Array(N),Y=new Float32Array(N),RX=new Float32Array(N),RY=new Float32Array(N),TU=new Float32Array(N),TV=new Float32Array(N),TU2=new Float32Array(N),TV2=new Float32Array(N),P1=new Uint16Array(N),P2=new Uint16Array(N),SIN=new Float32Array(1024);
 for(let i=0;i<1024;i++)SIN[i]=Math.sin(i/1024*6.283185);
@@ -423,7 +599,18 @@ const port=()=>{if(!pimg.naturalWidth)return null;
  try{return sample('port',(x,w,h)=>x.drawImage(pimg,0,0,w,h),180,Math.round(180*pimg.naturalHeight/pimg.naturalWidth),true)}
  catch(e){if(pfb)pimg=new Image();else portFallback();return null}};
 const box=el=>{const r=el.getBoundingClientRect();return{x:r.left,y:r.top,w:r.width,h:r.height}};
-const stg=(draw)=>sample('x'+draw.name,draw,400,300);
+const stg=draw=>{
+ const src=sample('x'+draw.name,draw,400,300);
+ if(!phoneScreen.matches||!['s0','s1'].includes(draw.name))return src;
+ // Shuffle once per shape to avoid horizontal sampling bands. Keep stable targets on return.
+ const key='organic-'+draw.name;
+ if(cache[key])return cache[key];
+ const p=src.p.map(([x,y])=>[x+(R()-.5)*.008,y+(R()-.5)*.011]);
+ for(let i=p.length-1;i>0;i--){
+   const j=Math.floor(R()*(i+1)),a=p[i];p[i]=p[j];p[j]=a;
+ }
+ return cache[key]={p};
+};
 const circ=(x,a,b,r)=>{x.beginPath();x.arc(a,b,r,0,6.283);x.fill()};
 const ring=(x,a,b,r)=>{x.beginPath();x.arc(a,b,r,0,6.283);x.stroke()};
 const line=(x,a,b,c,d)=>{x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke()};
@@ -462,10 +649,36 @@ const ST=[
    else if(i===3){x.moveTo(px,py-21);x.lineTo(px+21,py);x.lineTo(px,py+21);x.lineTo(px-21,py);x.closePath()}
    else for(let k=0;k<6;k++){const t=k*1.0472;k?x.lineTo(px+Math.cos(t)*19,py+Math.sin(t)*19):x.moveTo(px+19,py)}
    x.closePath();x.fill()})}];
-const illus=()=>{const r=E.il.getBoundingClientRect(),w=Math.min(r.width,r.height*4/3)*(W<=800?.92:1),h=w*.75;return{x:r.left+(r.width-w)/2,y:r.top+(r.height-h)/2+(W<=800?8:0),w,h}};
+const illus=()=>{
+ const r=E.il.getBoundingClientRect(),compact=phoneScreen.matches&&H>550;
+ const w=Math.min(r.width,r.height*4/3)*(compact?1:W<=800?.92:1),h=w*.75;
+ const offset=compact?Math.max(0,(r.height-h)*.74):(r.height-h)/2+(W<=800?8:0);
+ return {x:r.left+(r.width-w)/2,y:r.top+offset,w,h}
+};
+const signature=$('#marq'),letterX=new Float32Array(N),letterY=new Float32Array(N);
+let lettering=null;
+function prepareLetters(){
+ const points=M.name.src().p;
+ if(points===lettering||!points.length)return;
+ for(let i=0;i<N;i++){
+   const q=points[Math.floor(i*.61803398875%1*points.length)];
+   letterX[i]=q[0];letterY[i]=q[1];
+ }
+ lettering=points;
+}
+document.fonts?.ready.then(()=>{delete cache.name;lettering=null});
 const M={portrait:{get:()=>box(E.pf),src:port},contact:{get:()=>box(E.cp),src:port},
- name:{get:()=>{const r=$('#marq').getBoundingClientRect(),p=clamp(-r.top/r.height),w=W*1.9,h=w/8;return{x:W*.04-p*(w-W),y:r.top+r.height*.4-h/2,w,h}},
-  src:()=>{const t='Shivam • Soni • Shivam • Soni',f='800 100px "Inter Tight",sans-serif';if(document.fonts&&!document.fonts.check(f))return null;return sample('name',(x,w,h)=>{x.font=f;const m=x.measureText(t).width;x.font=f.replace('100px',(100*(w-20)/m)+'px');x.textBaseline='middle';x.fillStyle='#fff';x.fillText(t,10,h/2)},1600,200)}},
+ name:{get:()=>{
+   const r=signature.getBoundingClientRect(),w=Math.min(W*.90,H*2.25),h=w/5.8;
+   return {x:(W-w)/2,y:Math.min(H*.57,r.top+r.height*.42)-h/2,w,h,top:r.top}
+ },src:()=>sample('name',(x,w,h)=>{
+   const f='800 100px "Inter Tight",Arial,sans-serif',t='Shivam Soni';
+   x.font=f;
+   x.font=f.replace('100px',100*(w-32)/x.measureText(t).width+'px');
+   x.textAlign='center';x.fillStyle='#fff';
+   const m=x.measureText(t);
+   x.fillText(t,w/2,(h+m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2);
+ },1740,300)},
  badge:{get:()=>{const r=E.bd.getBoundingClientRect(),d=Math.min(r.width,r.height);return{x:r.left+(r.width-d)/2,y:r.top+(r.height-d)/2,w:d,h:d}},
   src:()=>sample('badge',(x,w,h)=>{const c=w/2;x.fillStyle=x.strokeStyle='#fff';
    /* two thin rings (outer + inner) so almost every particle lands on the lettering */
@@ -491,13 +704,44 @@ OV.s5=(b,T)=>{const s=b.w/400;ctx.fillStyle=ctx.strokeStyle=PUR;ctx.lineWidth=2*
 const INTRO=window.__intro;/* intro loader hand-off (see the loader script above) */
 let gl=0,gReady=false,sRd=null,sRdf=()=>{if(sRd!==null)return sRd;const w=[...leadEl.querySelectorAll('.w')];if(w.length<5)return .85;const a=w.findIndex((e,i)=>e.textContent==='what'&&w[i+1]&&w[i+1].textContent==='runs'&&w[i+2]&&w[i+2].textContent.indexOf('underneath')===0);if(a<0)return .85;return sRd=Math.min(.98,a*.1/((w.length-1)*.1+.5))},sRv=null,sR=()=>{if(sRv!==null)return sRv;const w=[...leadEl.querySelectorAll('.w')];if(w.length<5)return .6;const a=w.findIndex((e,i)=>e.textContent==='end'&&w[i+1]&&w[i+1].textContent==='to');if(a<1)return .6;return sRv=Math.min(.9,Math.max(.2,a*.1/((w.length-1)*.1+.5)))},mode=null,pend=null,alpha=0,alphaT=0,sc=0,mx=-999,my=-999,modeT=0,cleared=false,burstT=-1e9,modeEver=false;
 /* J.v: shared 0..1 'journey is present' value. The illustration, the text block and the step bar are all driven by the same timeline (see below). */
-const J={v:1},BURST=1700;
-function setMode(k){if(k===mode)return;if(!k){mode=null;alphaT=0;return}const sp=M[k].src();if(!sp){pend=k;return}pend=null;const prevM=mode;mode=k;modeT=performance.now();alphaT=1;const already=k==='s0'&&prevM==='badge'&&gReady;if(modeEver&&!(W<=800&&already))burstT=modeT;modeEver=true;const p=sp.p;if(!p.length)return;if(k==='s0'&&prevM==='badge'&&gReady){TU.set(TU2);TV.set(TV2);return}for(let i=0;i<N;i++){const q=p[(R()*p.length)|0];TU[i]=q[0];TV[i]=q[1]}}
+const J={v:1},BURST=680;
+// Preserve actual rendered positions on direction changes and fast jumps.
+const origX=new Float32Array(N),origY=new Float32Array(N);
+let orbitX=0,orbitY=0,release=-Infinity,flight=-Infinity;
+function anchor(){
+ if(mx>-900){orbitX=mx;orbitY=my}
+ else if(!orbitX||coarse){orbitX=W*.88;orbitY=H*.78}
+}
+function setMode(k){if(k===mode)return;
+ if(k==='orbit'){
+   anchor();origX.set(X);origY.set(Y);
+   flight=performance.now();mode=k;alphaT=1;release=-Infinity;return;
+ }
+ if(!k){mode=null;alphaT=0;if(phoneScreen.matches){alpha=0;cleared=false}return}const sp=M[k].src();if(!sp){pend=k;return}pend=null;const prevM=mode;
+ release=-Infinity;
+ if(prevM==='orbit'&&(k==='contact'||/^s/.test(k))){
+   release=performance.now();
+   const settled=release-flight>900;
+   for(let i=0;i<N;i++){
+     origX[i]=settled||i>=BASE_N?orbitX:X[i];
+     origY[i]=settled||i>=BASE_N?orbitY:Y[i];
+   }
+ }
+ mode=k;modeT=performance.now();alphaT=1;const continuous=(prevM==='portrait'&&k==='badge')||(prevM==='badge'&&k==='portrait');
+ const already=continuous||(k==='s0'&&prevM==='badge'&&gReady);burstT=release===-Infinity&&modeEver&&!already&&!/^s/.test(k)?modeT:-1e9;modeEver=true;const p=sp.p;if(!p.length)return;if(k==='s0'&&prevM==='badge'&&gReady){TU.set(TU2);TV.set(TV2);return}for(let i=0;i<N;i++){const q=p[(i*0.61803398875%1*p.length)|0];TU[i]=q[0];TV[i]=q[1]}}
 /* which mode applies at the current scroll position */
 function calcRanges(){MS=secs.filter(e=>e.id==='journey'||'mode' in e.dataset).map(e=>{const el=e.parentNode.classList.contains('pin-spacer')?e.parentNode:e,r=el.getBoundingClientRect();return{k:e.id==='journey'?'j':(e.dataset.mode||''),top:r.top+scrollY,bot:r.bottom+scrollY}});
+ // Keep the portrait active through the signature, including direct navigation.
+ const sig=MS.findIndex(m=>m.k==='name');
+ if(sig>0&&MS[sig+1]){
+   // Start the badge mode while the signature is still fully formed.
+   MS[sig+1].top-=H*.30;
+   MS[sig-1].bot=MS[sig+1].top;
+   MS.splice(sig,1);
+ }
  if(MS.length){MS[0].top=-Infinity;MS[MS.length-1].bot=Infinity}
  const w=$('#work').getBoundingClientRect();workTop=w.top+scrollY;workBot=w.bottom+scrollY;cogL=$('#cognexa').offsetLeft}
-function pick(){const y=scrollY+H*.6;for(let i=0;i<MS.length;i++){const m=MS[i];if(y>=m.top&&y<m.bot){return m.k==='j'?'s'+Math.max(0,last):(m.k==='contact'&&W<=800?'':m.k)}}return''}
+function pick(){const y=scrollY+H*.6;for(let i=0;i<MS.length;i++){const m=MS[i];if(y>=m.top&&y<m.bot){return reduce||(phoneScreen.matches&&m.k==='contact')||H<=550&&m.k==='j'?'':m.k==='j'?'s'+Math.max(0,last):(m.k||(phoneScreen.matches?'':'orbit'))}}return''}
 /* Cognexa is the only light project: theme follows how much of its panel is on screen (stateless) */
 const sm=v=>v*v*(3-2*v),cogEl=$('#cognexa'),trk=$('.track');
 function cogTheme(){let t=0;const y=scrollY;
@@ -505,15 +749,39 @@ function cogTheme(){let t=0;const y=scrollY;
  else if(y>workTop-H&&y<workBot+H){const r=cogEl.getBoundingClientRect();t=sm(clamp((H*.72-r.top)/(H*.4)))*sm(clamp((r.bottom-H*.28)/(H*.4)))}
  th.c=t}
 addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;mx=e.clientX;my=e.clientY});
-document.addEventListener('pointerleave',()=>{mx=my=-999});
-const tp=e=>{const t=e.touches[0];if(!t)return;const r=E.pf.getBoundingClientRect();if(mode==='portrait'&&t.clientX>=r.left&&t.clientX<=r.right&&t.clientY>=r.top&&t.clientY<=r.bottom){mx=t.clientX;my=t.clientY}else{mx=my=-999}};if(coarse)E.pf.addEventListener('touchmove',e=>{if(mode==='portrait')e.preventDefault()},{passive:false});addEventListener('touchstart',tp,{passive:true});addEventListener('touchmove',tp,{passive:true});addEventListener('touchend',()=>{mx=my=-999},{passive:true});
-/* photo lens: follows mouse/finger; on touch screens it also glides on its own. Skipped entirely when idle. */
+document.addEventListener('pointerleave',()=>{mx=my=-999;$('#cur').style.opacity='0'});
+// Only a gesture that starts on a portrait owns the reveal.
+let touchLens=null;
+if(!reduce){
+ document.documentElement.classList.add('touch-portraits');
+ for(const el of [E.pf,E.cp]){
+   const update=e=>{
+     if(touchLens?.id!==e.pointerId||touchLens.el!==el)return;
+     const r=el.getBoundingClientRect();
+     mx=Math.max(r.left,Math.min(r.right,e.clientX));
+     my=Math.max(r.top,Math.min(r.bottom,e.clientY));
+   };
+   const clear=e=>{
+     if(touchLens&&(e.type==='blur'||e.pointerId===touchLens.id)){
+       touchLens=null;mx=my=-999;
+     }
+   };
+   el.addEventListener('pointerdown',e=>{
+     if(e.pointerType!=='touch'||!e.isPrimary)return;
+     touchLens={el,id:e.pointerId};el.setPointerCapture(e.pointerId);update(e);
+     const r=el.getBoundingClientRect();lx=mx-r.left;ly=my-r.top;
+   });
+   el.addEventListener('pointermove',update);
+   for(const event of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(event,clear);
+   addEventListener('blur',clear);
+ }
+}
 let lx=0,ly=0,lr=0,lcx=-1,lcy=-1,lcr=-1,lrx=-1,lry=-1;
-function lens(T){
- const activePortrait=mode==='portrait'||mode==='contact';
+function lens(T,dt){
+ const activePortrait=(mode==='portrait'&&sc<.03)||mode==='contact';
  const el=mode==='contact'?E.cp:E.pf;
  const img=el&&el.querySelector('img');
- const act=activePortrait&&img&&mx>-900;
+ const act=performance.now()-release>950&&activePortrait&&img&&mx>-900&&(touchLens?touchLens.el===el:mode==="contact"||el.matches(":hover, :active"));
  if(!img){return}
  if(!act&&lr<.6)return;
  const r=el.getBoundingClientRect();let tx=lx,ty=ly,tr=0;
@@ -521,7 +789,7 @@ function lens(T){
   if(mx>-900){tx=mx-r.left;ty=my-r.top;tr=Math.max(125,r.width*.27)}
   else{tx=r.width*(.5+.24*Math.sin(T*.7));ty=r.height*(.4+.1*Math.cos(T*.9));tr=Math.max(75,r.width*.21)}
  }
- lx+=(tx-lx)*.16;ly+=(ty-ly)*.16;lr+=(tr-lr)*.1;
+ const follow=1-(touchLens?.56:.8)**dt;lx+=(tx-lx)*follow;ly+=(ty-ly)*follow;lr+=(tr-lr)*(1-.86**dt);
  const breatheX=1+.075*Math.sin(T*1.65),breatheY=1+.095*Math.cos(T*1.25);
  const rx=Math.max(lr*breatheX,.5),ry=Math.max(lr*breatheY,.5);
  if(Math.abs(lx-lcx)+Math.abs(ly-lcy)+Math.abs(rx-lrx)+Math.abs(ry-lry)>.05){
@@ -530,100 +798,189 @@ function lens(T){
   st.setProperty('--rx',rx+'px');st.setProperty('--ry',ry+'px');
  }
 }
-gsap.ticker.add(()=>{cogTheme();applyTheme(); if(INTRO&&!INTRO.done&&(!INTRO.beginCalled||INTRO.p<.8))return;const want=pick();if(want!==(mode||'')){try{setMode(want)}catch(e){pend=want}}
- const now=performance.now(),T=reduce?0:now/1000;lens(now/1000);alpha+=(alphaT-alpha)*.07;
+function gather(now){
+ const dust=phoneScreen.matches?1:1.45,orb=phoneScreen.matches?1.12:1.65;
+ anchor();
+ const age=(now-flight)/900;
+ ctx.clearRect(0,0,W,H);
+ if(age<1){
+   ctx.fillStyle=th.t>.46?'#241f49':'#c6bcff';
+   for(let i=0;i<BASE_N;i++){
+     const u=sm(clamp((age-.28*(RX[i]+1)*.5)/.72));
+     if(u>=1){X[i]=orbitX;Y[i]=orbitY;continue}
+     const bend=4*u*(1-u)*Math.min(W,H)*.16;
+     X[i]=origX[i]+(orbitX-origX[i])*u+bend*RY[i];
+     Y[i]=origY[i]+(orbitY-origY[i])*u-bend*RX[i];
+     ctx.globalAlpha=(1-u)*.76;ctx.fillRect(X[i],Y[i],dust,dust);
+   }
+ }
+ // Once gathered, only render a small orbit around the actual pointer.
+ for(let i=0;i<48;i++){
+   const angle=now*.0016*(i%2?1:-1)+i*2.4;
+   const rad=6+12*(.5+.5*RX[i])+2*Math.sin(now*.003+i);
+   ctx.globalAlpha=.52+.45*Math.sin(angle+i);
+   ctx.fillStyle=i%3?'#8975ff':th.t>.46?'#171425':'#fff';
+   ctx.fillRect(orbitX+Math.cos(angle)*rad,orbitY+Math.sin(angle)*rad,orb,orb);
+ }
+ ctx.globalAlpha=1;
+}
+// Observe a single fingertip without taking ownership of scrolling or Journey swipes.
+const breeze={x:0,y:0,down:false,power:0};
+function trackBreeze(e){
+ if(!phoneScreen.matches||reduce||e.touches.length!==1||open){
+   breeze.down=false;return;
+ }
+ const finger=e.touches[0];
+ breeze.x=finger.clientX;breeze.y=finger.clientY;breeze.down=true;
+}
+function stopBreeze(){breeze.down=false}
+if(!reduce){
+ for(const event of ['touchstart','touchmove'])addEventListener(event,trackBreeze,{passive:true,capture:true});
+ for(const event of ['touchend','touchcancel','blur'])addEventListener(event,stopBreeze,{passive:true,capture:true});
+}
+let paintTime=0,previousScroll=-1;
+gsap.ticker.add(()=>{
+ if(document.hidden||open)return;
+ const clock=performance.now(),elapsed=clock-paintTime;
+ if(elapsed<14&&scrollY===previousScroll)return;
+ const dt=Math.min(3,elapsed/16.667);paintTime=clock;previousScroll=scrollY;
+ cogTheme();applyTheme();if(reduce)return; if(INTRO&&!INTRO.done&&!INTRO.beginCalled)return;const want=pick();if(want!==(mode||'')){try{setMode(want)}catch(e){pend=want}}
+ const now=performance.now(),T=reduce?0:now/1000;lens(T,dt);if(mode==="orbit"){gather(now);return}const out=(now-release)/1050;alpha+=(alphaT-alpha)*(1-.87**dt);
  if(alpha<.01&&!mode){if(!cleared){ctx.clearRect(0,0,W,H);cleared=true}return}cleared=false;
- const b=mode?M[mode].get():{x:0,y:0,w:1,h:1},isS=!!mode&&/^s\d$/.test(mode),gj=isS?J.v:1;if(isS)b.y+=(1-gj)*28;const scT=reduce?0:mode==='portrait'?clamp(scrollY/(H*.9)):0;sc+=(scT-sc)*.1;
- if(mode==='badge'){if(!gReady){const sp=M.s0.src();if(sp&&sp.p.length){for(let i=0;i<N;i++){const q=sp.p[(R()*sp.p.length)|0];TU2[i]=q[0];TV2[i]=q[1]}gReady=true}}
+ const b=mode?M[mode].get():{x:0,y:0,w:1,h:1},isS=!!mode&&/^s\d$/.test(mode),mobileLink=phoneScreen.matches&&H>550&&jST&&(mode==='badge'||mode==='s0'),gj=mobileLink?1:isS?J.v:1;if(isS)b.y+=(1-gj)*28;const bd=mode==='badge',label=mode==='portrait'?M.name.get():null;
+ // Morph by scroll position, without resetting the particle positions or starting a burst.
+ const aboutTop=bd?$('#about').getBoundingClientRect().top:0;
+ const entry=bd?clamp((H*.86-aboutTop)/(H*.64)):1;
+ const fromName=entry<1?M.name.get():null;
+ if(fromName){
+   if(!lettering)prepareLetters();
+   fromName.y=Math.max(fromName.y,H*.38-fromName.h/2);
+ }
+ if(bd)b.y=Math.min(b.y,H*.59-b.h/2);
+ const settled=sm(entry);
+ const progress=label?clamp((H-label.top-H*.055)/(H*.47)):0;
+ sc=sm(progress);
+ if(sc&&!lettering)prepareLetters();
+ const bend=Math.min(W,H)*.095;
+ // Slow the portrait's upward movement while the same points spread into letters.
+ if(label)b.y+=Math.max(0,H-label.top)*sc;
+ if(mode==='badge'){if(!gReady){const sp=M.s0.src();if(sp&&sp.p.length){for(let i=0;i<N;i++){const q=sp.p[(i*.61803398875%1*sp.p.length)|0];TU2[i]=q[0];TV2[i]=q[1]}gReady=true}}
   const lr=leadEl.getBoundingClientRect(),lit=(H*.8-lr.top)-(H*.35+lr.height),gT=reduce||!gReady?0:clamp(((lit/(H*.35+lr.height)+1-(W<=800?sR():sRdf()))*(H*.35+lr.height))/(H*.45));gl+=(gT-gl)*.22}else gl+=(0-gl)*.2;
- const gb=mode==='badge'&&gReady?illus():null,ge=gb?sm(clamp((H*1.05-gb.y)/(H*.55))):0,sa=mode==='badge'?gl*(1-ge):0;
+ // Both modes share the same field at the boundary, including on reverse scroll.
+ const spread=mobileLink?clamp(bd?(-aboutTop/H-.01)/.36:(jST.start-scrollY)/(H*.54)):0;
+ const mist=sm(spread);
+ const phase=(T*83+scrollY*420/H)|0;
+ breeze.power=mobileLink?breeze.power+((breeze.down?1:0)-breeze.power)*(1-(breeze.down?.64:.91)**dt):0;
+ const push=breeze.power>.005?breeze.power:0,radius=Math.min(W*.34,132);
+ const gb=mode==='badge'&&gReady&&!mobileLink?illus():null,ge=gb?sm(clamp((H*1.05-gb.y)/(H*.55))):0,sa=mode==='badge'&&!mobileLink?gl*(1-ge):0;
  /* phones: move the hero particles by the same amount as the photo, so they don't trail behind it while scrolling */
- if(mode==='portrait'&&mqMob.matches){const d=lastPY===null?0:b.y-lastPY;if(d)for(let i=0;i<N;i++)Y[i]+=d;lastPY=b.y}else lastPY=null;
+ if(label&&mqMob.matches&&!sc){const d=lastPY===null?0:b.y-lastPY;if(d)for(let i=0;i<N;i++)Y[i]+=d;lastPY=b.y}else lastPY=null;
  /* hero drift: follows the cursor anywhere except over the figure, where it returns to zero so particles and photo stay aligned */
  const fu=(mx-b.x)/b.w,fv=(my-b.y)/b.h,onFig=fv>0&&fv<1&&(fv<.52?fu>.25&&fu<.75:fu>0&&fu<1),drift=mode==='portrait'&&mx>-900&&!onFig&&!reduce&&!coarse;
  psx+=((drift?(mx/W-.5)*2*CUR_SHIFT:0)-psx)*.06;psy+=((drift?(my/H-.5)*2*CUR_SHIFT:0)-psy)*.06;
  ctx.clearRect(0,0,W,H);ctx.globalAlpha=Math.min(1,alpha)*gj*(1-.7*sa);
- /* scatter = scroll scatter (portrait) + a burst each time a new shape is built (journey stages, contact portrait), both scaled by SCAT */
- const bu=reduce||(W<=800&&(mode==='badge'||isS))?0:Math.pow(1-clamp((now-burstT)/BURST),2.5),am=Math.min(1.25,sc+bu+(mode==='badge'?sa*.8:0)),ph=W<=800,k0=reduce?1:.09,sx=am*W*.35*SCAT*(ph?1.7:1),sy=am*H*.35*SCAT*(ph?1.7:1),fold=am>.01&&!reduce&&!ph,/* phones: scatter runs past the screen edges instead of bouncing back inside */rot=mode&&M[mode].spin&&!reduce?M[mode].spin(T):0,cr=Math.cos(rot),sr=Math.sin(rot),cx0=b.x+b.w/2,cy0=b.y+b.h/2,hit=mx>-900,a1=(T*211.9)|0,a2=(T*179.3)|0;
- const heroParticles=mode==='portrait'||mode==='contact',bd=mode==='badge',drawN=heroParticles||bd?N:BASE_N,drawNP=heroParticles||bd?NP:BASE_NP;
- const k=reduce?1:bd&&ph?.09+.21*clamp((now-modeT-500)/700):isS&&ph?.16:k0,jt=ph&&(bd||isS)?0:1.3;
+ /* Keep section bursts separate from the reversible signature morph. */
+ const bu=reduce||(W<=800&&(mode==='badge'||isS))?0:Math.pow(1-clamp((now-burstT)/BURST),2.5),am=Math.min(1.25,bu+(mode==='badge'?sa*.8:0)),ph=W<=800,k0=1-.86**dt,sx=am*W*.35*SCAT*(ph?1.7:1),sy=am*H*.35*SCAT*(ph?1.7:1),fold=am>.01&&!reduce&&!ph,/* phones: scatter runs past the screen edges instead of bouncing back inside */rot=mode&&M[mode].spin&&!reduce?M[mode].spin(T):0,cr=Math.cos(rot),sr=Math.sin(rot),cx0=b.x+b.w/2,cy0=b.y+b.h/2,hit=mx>-900,a1=(T*211.9)|0,a2=(T*179.3)|0;
+ const heroParticles=mode==='portrait'||mode==='contact',drawN=heroParticles||bd?N:BASE_N,drawNP=heroParticles||bd?NP:BASE_NP;
+ const k=isS?1-(phoneScreen.matches?.86:.81)**dt:k0,jt=ph&&(bd||isS)?0:1.3;
  /* phone journey: only while a new shape is re-forming, the particles fly out over the whole screen and then gather into it */
- const jbU=isS&&ph&&!reduce?clamp((now-burstT)/800):1,jb=jbU<1?Math.sin(Math.PI*Math.pow(jbU,.6))*.8:0;
- const blueCount=heroParticles?Math.floor(drawN*.08):bd?Math.floor(drawN*.05):drawNP;
- for(let g=0;g<2;g++){ctx.fillStyle=g?(th.l>.5?'#111':'#eeeef2'):PUR;const z=bd?(ph?1.7:1.9):heroParticles?(ph?(g?1.5:1.8):g?1.2:1.5):(g?1.8:2.2),i1=g?drawN:blueCount;
+ 
+ const blueCount=spread?Math.floor((bd?N*.05:BASE_NP)*(1-mist)+BASE_N*.42*mist):heroParticles?Math.floor(drawN*.08):bd?Math.floor(drawN*(.08-.03*settled)):drawNP;
+ for(let g=0;g<2;g++){ctx.fillStyle=g?(th.l>.5?'#111':'#eeeef2'):PUR;if(spread)ctx.globalAlpha=alpha*(1-(g?.85:.62)*mist);
+  const heroSize=ph?(g?1.5:1.8):g?1.2:1.5;
+  const z=(phoneScreen.matches?.68:1)*(bd?heroSize+((ph?1.7:1.9)-heroSize)*settled:heroParticles?heroSize:(g?1.8:2.2)),i1=g?(spread?Math.round(drawN+(BASE_N-drawN)*mist):drawN):blueCount;
   for(let i=g?blueCount:0;i<i1;i++){let tx,ty;if(rot){const dx=(TU[i]-.5)*b.w,dy=(TV[i]-.5)*b.h;tx=cx0+dx*cr-dy*sr;ty=cy0+dx*sr+dy*cr}else{tx=b.x+TU[i]*b.w;ty=b.y+TV[i]*b.h}
+   if(fromName){
+     // The nearest letters peel off first. Move sideways before dropping into the badge.
+     const delay=.38*(ph?Math.abs(letterX[i]-.5)*2:1-letterX[i])+.10*(RX[i]+1);
+     const t=clamp((entry-delay)/.42),u=sm(t),bow=4*u*(1-u)*Math.min(W,H)*.08;
+     const ax=fromName.x+letterX[i]*fromName.w,ay=fromName.y+letterY[i]*fromName.h;
+     tx=ax+(tx-ax)*u+bow*RY[i];
+     ty=ay+(ty-ay)*u*u-bow*(.55+.55*RX[i]);
+   }
    if(gb){tx+=(gb.x+TU2[i]*gb.w-tx)*ge;ty+=(gb.y+TV2[i]*gb.h-ty)*ge}
+   if(spread){
+     // Layer several sinuous paths with a wider halo of freely drifting particles.
+     const u=sm(clamp((spread-.22*P2[i]/1024)/.78));
+     const h=RY[i],a=(h*530+phase)|0;
+     const wave=SIN[a&1023],drift=SIN[(P1[i]+phase)&1023];
+     const width=.10+.27*(P2[i]/1024)**2;
+     const fx=W*(.50+.32*wave+RX[i]*width+.07*drift);
+     const fy=H*(.54+.385*h+.065*SIN[(P2[i]+phase)&1023]);
+     const bow=4*u*(1-u)*W*.17;
+     tx+=(fx-tx)*u+bow*RY[i];
+     ty+=(fy-ty)*u-bow*RX[i];
+   }
+   if(push){
+     const dx=tx-breeze.x,dy=ty-breeze.y,d2=dx*dx+dy*dy;
+     if(d2<radius*radius){
+       const d=Math.sqrt(d2)+.01,f=push*(1-d/radius)**2*radius*.85/d;
+       tx+=(dx-.55*dy)*f;ty+=(dy+.55*dx)*f;
+     }
+   }
    const ox=RX[i]*sx,oy=RY[i]*sy;
-   if(mode==='portrait'){const dp=1+.45*RX[i];/* varied depth */tx+=psx*dp;ty+=psy*dp}
+   if(mode==='portrait'){const dp=1+.45*RX[i];/* varied depth */tx+=psx*dp;ty+=psy*dp;
+     if(sc){
+       const u=sm(clamp((progress-.32*(RX[i]+1))/.36)),arc=4*u*(1-u)*bend;
+       tx+=(label.x+letterX[i]*label.w-tx)*u+arc*RY[i];
+       ty+=(label.y+letterY[i]*label.h-ty)*u-arc*RX[i];
+     }}
    if(fold){/* reflect the scatter back into the screen so scattered particles are never lost off-screen */let u=tx+ox,v=ty+oy;if(tx>=0&&tx<=W){u=u<0?-u:u>W?2*W-u:u}if(ty>=0&&ty<=H){v=v<0?-v:v>H?2*H-v:v}tx=u;ty=v}else{tx+=ox;ty+=oy}
-   if(jb>.001){tx+=(b.x+b.w/2+RX[i]*W*.3-tx)*jb;ty+=(b.y+b.h/2+RY[i]*H*.16-ty)*jb}
+   
    if(jt){tx+=SIN[(a1+P1[i])&1023]*jt;ty+=SIN[(a2+P2[i]+256)&1023]*jt}
-   let xi=X[i]+=(tx-X[i])*k,yi=Y[i]+=(ty-Y[i])*k;
-   if(hit){const dx=xi-mx,dy=yi-my,d2=dx*dx+dy*dy;/* gentle ripple and swirl around the cursor, reaching past the photo reveal */if(!reduce&&!coarse&&d2<CUR_R*CUR_R){const d=Math.sqrt(d2)||1,q=1-d/CUR_R,w=q*(1+.35*Math.sin(d*.06-T*5));xi=X[i]+=(dx*3*w-dy*2*q)/d;yi=Y[i]+=(dy*3*w+dx*2*q)/d}if(d2<9000){const d=Math.sqrt(d2)||1,f=(1-d/95)*7;xi=X[i]+=dx/d*f;yi=Y[i]+=dy/d*f}}
+   let xi,yi;
+   if(out<1){
+     const u=sm(clamp((out-.31*(RX[i]+1)*.5)/.69));
+     if(!u)continue;
+     const bow=4*u*(1-u)*Math.min(W,H)*.19;
+     xi=X[i]=origX[i]+(tx-origX[i])*u+bow*RY[i];
+     yi=Y[i]=origY[i]+(ty-origY[i])*u-bow*RX[i];
+   }else{xi=X[i]+=(tx-X[i])*k;yi=Y[i]+=(ty-Y[i])*k}
+   if(hit&&out>=1){const dx=xi-mx,dy=yi-my,d2=dx*dx+dy*dy;/* gentle ripple and swirl around the cursor, reaching past the photo reveal */if(!reduce&&!coarse&&d2<CUR_R*CUR_R){const d=Math.sqrt(d2)||1,q=1-d/CUR_R,w=q*(1+.35*Math.sin(d*.06-T*5));xi=X[i]+=(dx*3*w-dy*2*q)/d;yi=Y[i]+=(dy*3*w+dx*2*q)/d}if(d2<9000){const d=Math.sqrt(d2)||1,f=(1-d/95)*7;xi=X[i]+=dx/d*f;yi=Y[i]+=dy/d*f}}
    if(xi>-4&&xi<W&&yi>-4&&yi<H)ctx.fillRect(xi,yi,z,z)}}
-  if(mode&&OV[mode]&&alpha>.05){ctx.globalAlpha=Math.min(1,alpha)*gj*Math.min(1,(now-modeT)/1100);OV[mode](b,T)}});
+
+  if(mode&&OV[mode]&&alpha>.05){ctx.globalAlpha=Math.min(1,alpha)*gj*Math.min(1,(now-modeT)/400);OV[mode](b,T)}});
 /* pre-sample every target while idle so the first visit to a phase never hitches */
 const idle=window.requestIdleCallback||(f=>setTimeout(f,60));
-function warm(){const jobs=[()=>port(),()=>M.badge.src(),()=>M.name.src(),...ST.map(f=>()=>stg(f))];(function next(){const j=jobs.shift();if(!j)return;idle(()=>{try{j()}catch(e){}next()})})()}
+function warm(){const jobs=[()=>port(),()=>M.badge.src(),prepareLetters,...ST.map(f=>()=>stg(f))];(function next(){const j=jobs.shift();if(!j)return;idle(()=>{try{j()}catch(e){}next()})})()}
 
 /* word-by-word scrubbed text */
 function split(el){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);
  ns.forEach(n=>{const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t))f.append(' ');else{const s=document.createElement('span');s.className='w';s.textContent=t;f.append(s)}});n.replaceWith(f)})}
 const reveal=el=>{if(!reduce)gsap.fromTo(el.querySelectorAll('.w'),{opacity:.15},{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:el,start:'top 80%',end:'bottom 45%',scrub:true}})};
-/* hold the screen once the particle name has formed; created before the later triggers so they include the pin spacing */
-const NAME_PAUSE=.8;/* extra scroll, in screen heights */
-if(!reduce&&mqD.matches)ScrollTrigger.create({trigger:'#marq',start:'top top',end:()=>'+='+innerHeight*NAME_PAUSE,pin:true,invalidateOnRefresh:true});
 $$('#lead,[data-split]').forEach(split);reveal($('#lead'));
 
 /* chrome: ticks, clock, menu */
-const tk=$('#ticks');for(let i=0;i<24;i++)tk.append(document.createElement('i'));
-const tkA=[...tk.children];let tkL=-1;ScrollTrigger.create({start:0,end:'max',onUpdate:s=>{const k=Math.round(s.progress*23);if(k===tkL)return;tkL=k;tkA.forEach((e,i)=>e.classList.toggle('on',i===k))}});
 const clk=()=>$('#clk').textContent=new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date());clk();setInterval(clk,30000);
-const menu=$('#menu');let open=false;
-function closeMenu(){if(!open)return;open=false;$('#mb').setAttribute('aria-expanded','false');gsap.to(menu,{clipPath:'inset(0 0 100% 0)',duration:.6,ease:'power3.inOut',onComplete:()=>menu.style.visibility='hidden'})}
-function openMenu(){open=true;$('#mb').setAttribute('aria-expanded','true');menu.style.visibility='visible';gsap.to(menu,{clipPath:'inset(0 0 0% 0)',duration:.6,ease:'power3.inOut'})}
-[$('#mb'),$('#fab')].forEach(b=>b.addEventListener('click',()=>open?closeMenu():openMenu()));addEventListener('keydown',e=>e.key==='Escape'&&closeMenu());
-ScrollTrigger.create({trigger:'#hero',start:'bottom 70%',onToggle:s=>gsap.to('#fab',{autoAlpha:s.isActive?0:1,duration:.3})});
-
-
-/* AI/ML credential badge: rasterize the circular lettering once, then rebuild it as animated particles. */
-(function particleBadge(){
- const canvas=$('#badge');if(!canvas)return;canvas.style.visibility='hidden';return;
- const c=canvas.getContext('2d'),w=canvas.width,h=canvas.height,cx=w/2,cy=h/2;
- const off=document.createElement('canvas');off.width=w;off.height=h;
- const o=off.getContext('2d');
- o.clearRect(0,0,w,h);o.fillStyle='#fff';o.strokeStyle='#fff';
- const label='AI-ML VIRTUAL INTERN · EDUSKILLS · GOOGLE FOR DEVELOPERS · AICTE ·';
- const chars=[...label],radius=238,step=Math.PI*2/chars.length;
- o.save();o.translate(cx,cy);
- chars.forEach((ch,i)=>{
-   const a=-Math.PI/2+i*step;
-   o.save();o.rotate(a);o.translate(0,-radius);o.rotate(Math.PI);
-   o.font='700 18px monospace';o.textAlign='center';o.textBaseline='middle';o.fillText(ch,0,0);o.restore();
- });
- o.restore();
- o.beginPath();o.arc(cx,cy,157,0,Math.PI*2);o.lineWidth=5;o.setLineDash([3,7]);o.stroke();
- o.setLineDash([]);o.font='bold 61px Arial';o.textAlign='center';o.textBaseline='middle';o.fillText('AI·ML',cx,cy+2);
- const data=o.getImageData(0,0,w,h).data,pts=[];
- for(let y=0;y<h;y+=2)for(let x=0;x<w;x+=2){if(data[(y*w+x)*4+3]>100)pts.push({x,y,phase:Math.random()*Math.PI*2,size:.9+Math.random()*.8,blue:Math.random()<.3})}
- let t=0,raf=0;
- function draw(){
-  t+=.018;c.clearRect(0,0,w,h);
-  for(const p of pts){
-   const drift=Math.sin(t*1.25+p.phase)*1.8;
-   const shimmer=.82+.18*Math.sin(t*1.8+p.phase);
-   c.globalAlpha=shimmer;
-   c.fillStyle=p.blue?'#1a1a22':'#6658f5';
-   c.beginPath();c.arc(p.x+drift,p.y+Math.cos(t+p.phase)*1.1,p.size,0,Math.PI*2);c.fill();
-  }
-  c.globalAlpha=1;raf=requestAnimationFrame(draw);
+const menu=$('#menu');let open=false,opener;
+configureScroll();mqD.addEventListener('change',configureScroll);
+const triggers=[$('#mb'),$('#fab')];
+function toggleMenu(show){
+ if(open===show)return;
+ open=show;menu.inert=!show;
+ triggers.forEach(b=>b.setAttribute('aria-expanded',String(show)));
+ document.documentElement.classList.toggle('menu-open',show);
+ if(show){opener=document.activeElement;lenis?.stop();menu.style.visibility='visible';$('#dismiss').focus({preventScroll:true})}
+ else{lenis?.start();opener?.focus({preventScroll:true})}
+ gsap.to(menu,{overwrite:true,clipPath:show?'inset(0 0 0% 0)':'inset(0 0 100% 0)',duration:reduce?0:.36,ease:'power3.inOut',onComplete:()=>{if(!open)menu.style.visibility='hidden'}});
+}
+function closeMenu(){toggleMenu(false)}
+triggers.forEach(b=>{b.setAttribute('aria-controls','menu');b.onclick=()=>toggleMenu(!open)});
+$('#dismiss').onclick=closeMenu;
+addEventListener('keydown',e=>{
+ if(!open)return;
+ if(e.key==='Escape')closeMenu();
+ if(e.key==='Tab'){
+ const a=$$('#menu button,#menu a'),i=a.indexOf(document.activeElement);
+ e.preventDefault();a[(i+(e.shiftKey?-1:1)+a.length)%a.length].focus();
  }
- draw();
- addEventListener('pagehide',()=>cancelAnimationFrame(raf),{once:true});
-})();
+});
+$('#badge').style.visibility='hidden';
 
 if(!reduce){
- gsap.to('.hi',{y:-60,opacity:0,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom 40%',scrub:true}});
+ gsap.matchMedia().add('(max-width:800px)',()=>{gsap.from('#about > .mono',{opacity:0,ease:'none',scrollTrigger:{trigger:'#about',start:'top 28%',end:'top 10%',scrub:true}})});
+ gsap.to('#marq .row',{opacity:0,ease:'none',scrollTrigger:{trigger:'#about',start:'top 86%',end:'top 66%',scrub:true}});
+ gsap.to('.hi',{y:-60,opacity:0,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'23% top',scrub:true}});
  gsap.to('.geo',{opacity:0,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'40% top',scrub:true}});
 }
 /* stats: dots resolve into numbers */
@@ -634,46 +991,92 @@ $$('.stat').forEach(s=>{const e=s.querySelector('em'),n=+e.dataset.n,o={v:0},st=
 
 /* pinned journey with tabs */
 const stages=$$('.stage'),n=stages.length,tabs=$$('.tab');let last=-1;
-function setStage(k){last=k;tabs.forEach((t,i)=>t.classList.toggle('on',i===k))}
+function setStage(k){last=k;tabs.forEach((t,i)=>{t.classList.toggle('on',i===k);t.setAttribute('aria-current',i===k?'step':'false')})}
 const tf=[];gsap.set(stages,{autoAlpha:0});gsap.set(stages[0],{autoAlpha:1});
  if(!reduce){
- const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#journey',start:'top top',end:()=>'+='+innerHeight*(innerWidth<=800?3:n*.9),pin:true,scrub:mqMob.matches&&coarse?.1:.6,invalidateOnRefresh:true,
+ const soft=phoneScreen.matches;
+ const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:'#journey',start:'top top',end:()=>'+='+innerHeight*(innerWidth<=800?3:n*.9),pin:true,scrub:soft?.24:true,invalidateOnRefresh:true,
   onUpdate:s=>{const pos=s.progress*(n-.7);tabs.forEach((t,i)=>{const v=innerWidth<=800?(i?clamp((pos-i+.2)/.4):1):clamp(pos-i+.5);if(tf[i]===undefined||Math.abs(v-tf[i])>.002){tf[i]=v;t.style.setProperty('--f',v)}});
   /* the stage flips at the middle of the text cross-fade (not half a step earlier), so text, particles and step bar change together */
-  const k=Math.min(n-1,Math.floor(pos+.15));if(k!==last)setStage(k)}}});
- stages.forEach((s,i)=>{if(!i)return;tl.fromTo(stages[i-1],{autoAlpha:1,yPercent:0},{autoAlpha:0,yPercent:-8,duration:.4},i-.4).fromTo(s,{autoAlpha:0,yPercent:8},{autoAlpha:1,yPercent:0,duration:.4},i-.2)});
- tl.to({},{duration:.3},n-1);jST=tl.scrollTrigger;
-}else if(!reduce){gsap.set(stages,{autoAlpha:1});}
-else{gsap.set(stages,{autoAlpha:1,position:'relative',height:'auto',padding:'3rem 1.2rem',width:'100%'});$('#journey').style.height='auto';$('.tabs').remove();$('#illus').remove()}
+  const k=Math.min(n-1,Math.floor(pos+.13));if(!soft&&k!==last)setStage(k)}}});
+ if(soft)tl.eventCallback('onUpdate',()=>{
+   const index=Math.min(n-1,Math.floor(tl.time()+.13));
+   if(index!==last)setStage(index);
+ });
+ stages.forEach((s,i)=>{if(!i)return;tl.fromTo(stages[i-1],{autoAlpha:1,yPercent:0},{autoAlpha:0,yPercent:soft?-4:-8,duration:.34},i-.4).fromTo(s,{autoAlpha:0,yPercent:soft?4:8},{autoAlpha:1,yPercent:0,duration:.34},i-.2)});
+ tl.to({},{duration:.16},n-1+.14);jST=tl.scrollTrigger;
+}else{gsap.set(stages,{autoAlpha:1,position:'relative',height:'auto',padding:'3rem 1.2rem',width:'100%'});$('#journey').style.height='auto';$('.tabs').remove();$('#illus').remove()}
 setStage(0);
 
-/* Touch: one swipe = exactly one journey step. While the journey is pinned the browser does not scroll it natively (touch-action:none);
-   the first 26px of a swipe triggers a tween to the exact scroll position of the next/previous step, so a flick can never skip or stop halfway.
-   Swiping past the first/last step leaves the section. Momentum that carries a normal scroll into the pin is clamped to the first/last step. */
-if(!reduce&&coarse&&mqMob.matches&&jST){
- const jel=document.documentElement,posOf=i=>i>=n-1?n-.7:(i?i+.2:0),yOf=i=>jST.start+(jST.end-jST.start)*posOf(i)/(n-.7);
- let tw=null,tgt=0,fireT=-1e9,y0=0,fired=false,down=false,tEnd=0,clampY=null,clampDir=0,clampT=0;
- const slide=(y,d)=>{tw&&tw.kill();const o={y:scrollY};tw=gsap.to(o,{y,duration:d,ease:'expo.out',overwrite:true,onUpdate:()=>scrollTo(0,o.y)})};
- const lock=(y,dir)=>{clampY=y;clampDir=dir;clampT=performance.now();scrollTo(0,y)};
- addEventListener('touchstart',()=>{down=true},{passive:true});
- addEventListener('touchend',()=>{down=false;tEnd=clampT=performance.now()},{passive:true});addEventListener('touchcancel',()=>{down=false},{passive:true});
- addEventListener('scroll',()=>{if(clampY===null)return;const now=performance.now();if(down)clampT=now;
-  if(clampDir>0&&scrollY>clampY)scrollTo(0,clampY);else if(clampDir<0&&scrollY<clampY)scrollTo(0,clampY);
-  if(!down&&now-clampT>900)clampY=null},{passive:true});
- const recent=()=>down||performance.now()-tEnd<1500;
- ScrollTrigger.create({start:()=>jST.start,end:()=>jST.end,
-  onToggle:s=>{jel.style.touchAction=s.isActive?'none':'auto'},onRefresh:s=>{jel.style.touchAction=s.isActive?'none':'auto'},
-  onEnter:()=>{if(recent()&&!(tw&&tw.isActive()))lock(jST.start+1,1)},
-  onEnterBack:()=>{if(recent()&&!(tw&&tw.isActive()))lock(jST.end-2,-1)}});
- addEventListener('touchstart',e=>{if(jel.style.touchAction!=='none'||e.touches.length!==1)return;y0=e.touches[0].clientY;fired=false},{passive:true});
- addEventListener('touchmove',e=>{if(jel.style.touchAction!=='none')return;if(e.cancelable)e.preventDefault();if(fired||e.touches.length!==1)return;
-  const dy=y0-e.touches[0].clientY;if(Math.abs(dy)<10)return;fired=true;clampY=null;
-  const now=performance.now(),base=now-fireT<700?tgt:last,nx=base+(dy>0?1:-1);
-  if(base<0||base>=n)return;fireT=now;
-  if(nx<0){tgt=-1;slide(Math.max(0,jST.start-innerHeight*.7),.7)}
-  else if(nx>=n){tgt=n;slide(jST.end+innerHeight*.7,.7)}
-  else{tgt=nx;slide(yOf(nx),.55)}},{passive:false});
+// Limit a phone swipe to a single settled stage. Native scrolling remains available outside Journey.
+const stepY=i=>jST.start+(jST.end-jST.start)*(i===0?0:i===n-1?n-.7:i+.21)/(n-.7);
+if(jST){
+ const section=$('#journey');
+ let gesture=null,travel=null,entry=0,entryTimeout=0;
+ function stopEntry(){entry=0;clearTimeout(entryTimeout)}
+ function glide(y){
+   travel?.kill();
+   const obj={y:scrollY};
+   travel=gsap.to(obj,{y:Math.round(y),duration:.43,ease:'power2.inOut',
+     onUpdate:()=>window.scrollTo(0,obj.y),onComplete:()=>travel=null});
+ }
+ function pinned(){return phoneScreen.matches&&scrollY>=jST.start-2&&scrollY<=jST.end+2}
+ function updateLock(){
+   if(!phoneScreen.matches){section.style.touchAction='';return}
+   if(entry===1&&scrollY>=jST.start||entry===-1&&scrollY<=jST.end){
+     const y=entry===1?jST.start:jST.end;
+     // A fast native fling may keep sending scroll updates after the first correction.
+     clearTimeout(entryTimeout);entryTimeout=setTimeout(stopEntry,220);
+     if(Math.abs(scrollY-y)>.6)window.scrollTo(0,Math.round(y));
+   }
+   section.style.touchAction=pinned()?'pinch-zoom':'';
+ }
+ addEventListener('scroll',updateLock,{passive:true});
+ ScrollTrigger.addEventListener('refresh',updateLock);
+ phoneScreen.addEventListener('change',()=>{stopEntry();travel?.kill();travel=null;gesture=null;updateLock()});
+ updateLock();
+ addEventListener('touchstart',e=>{
+   stopEntry();gesture=null;
+   if(!phoneScreen.matches||e.touches.length!==1||open||!INTRO.done)return;
+   if(!pinned()){
+     entry=scrollY<jST.start?1:-1;
+     return;
+   }
+   if(!section.contains(e.target))return;
+   const t=e.touches[0];
+   gesture={x:t.clientX,y:t.clientY,index:last,blocked:!!travel};
+ },{passive:true});
+ section.addEventListener('touchmove',e=>{
+   if(!gesture||e.touches.length!==1)return;
+   if(e.cancelable)e.preventDefault();
+   if(gesture.blocked)return;
+   const t=e.touches[0],dy=gesture.y-t.clientY;
+   if(Math.abs(dy)<Math.max(42,innerHeight*.055)||Math.abs(dy)<Math.abs(t.clientX-gesture.x))return;
+   gesture.blocked=true;
+   const next=gesture.index+Math.sign(dy);
+   glide(next<0?Math.max(0,jST.start-innerHeight*.85):next>=n?jST.end+innerHeight*.9:stepY(next));
+ },{passive:false});
+ addEventListener('touchend',()=>{
+   gesture=null;
+   if(entry){clearTimeout(entryTimeout);entryTimeout=setTimeout(stopEntry,1200)}
+ },{passive:true});
+ addEventListener('touchcancel',()=>{gesture=null;stopEntry()},{passive:true});
+ document.addEventListener('click',e=>{
+   if(e.target.closest('a,button')){stopEntry();travel?.kill();travel=null}
+ },true);
 }
+
+if(jST)tabs.forEach((tab,i)=>{
+ tab.setAttribute('aria-label',tab.querySelector('b').textContent);
+ tab.onclick=()=>navigate(phoneScreen.matches?stepY(i):jST.start+(jST.end-jST.start)*(i?i+.21:0)/(n-.7));
+ tab.onkeydown=e=>{
+ if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
+ e.preventDefault();
+ const next=e.key==='Home'?0:e.key==='End'?n-1:(i+(e.key==='ArrowRight'?1:n-1))%n;
+ tabs[next].focus({preventScroll:true});tabs[next].click();
+ };
+});
+
 /* Journey entry: ONE timeline reveals the particle illustration (J.v), the text block (heading, subtitle, description, tags: slight stagger, all starting
    at t=0) and the six-step bar together. It is toggled by a single trigger placed exactly where the particle engine switches to the journey mode.
    Only opacity/transform change, so nothing shifts layout. Reduced motion: no gating, everything simply visible. */
@@ -688,8 +1091,19 @@ if(!reduce){
 
 /* horizontal projects */
 gsap.matchMedia().add('(min-width:801px)',()=>{if(reduce)return;const tr=$('.track');
- const tw=gsap.to(tr,{x:()=>-(tr.scrollWidth-innerWidth),ease:'none',scrollTrigger:{trigger:'#work',pin:true,scrub:.8,start:'top top',end:()=>'+='+(tr.scrollWidth-innerWidth),invalidateOnRefresh:true}});wkST=tw.scrollTrigger;return()=>{wkST=null}});
+ const tw=gsap.to(tr,{x:()=>-(tr.scrollWidth-innerWidth),ease:'none',scrollTrigger:{trigger:'#work',pin:true,scrub:.18,start:'top top',end:()=>'+='+(tr.scrollWidth-innerWidth),invalidateOnRefresh:true}});wkST=tw.scrollTrigger;return()=>{wkST=null}});
 if(reduce)$('#work').classList.add('st');
+const panels=$$('article.panel');
+const workHint=$('.panel.intro p:last-child');
+function workCopy(){workHint.textContent=mqD.matches&&!reduce?'Scroll sideways or select a project.':'Select a project to jump to its details.'}
+workCopy();mqD.addEventListener('change',workCopy);
+const choices=document.createElement('div');choices.className='choices';workHint.after(choices);
+panels.forEach((p,i)=>{
+ const btn=document.createElement('button');btn.textContent=p.querySelector('h2').textContent+' ↗';
+ choices.append(btn);btn.onclick=()=>{navigate(wkST?wkST.start+p.offsetLeft:p.getBoundingClientRect().top+scrollY)};
+ p.querySelector('h2').tabIndex=-1;
+ p.addEventListener('focusin',e=>{if(wkST&&e.target.matches('a:focus-visible')){ $('#work').scrollLeft=0;navigate(wkST.start+p.offsetLeft,true)}});
+});
 
 /* phone-only motion for the three project panels (desktop keeps the horizontal scroll untouched) */
 gsap.matchMedia().add('(max-width:800px)',()=>{if(reduce)return;
@@ -712,15 +1126,26 @@ secs.forEach((s,i)=>{const lt=s.dataset.theme==='light',pl=i?secs[i-1].dataset.t
 calcRanges();ScrollTrigger.addEventListener('refresh',calcRanges);
 
 /* cursor */
-if(matchMedia('(pointer:fine)').matches){const cx=gsap.quickTo('#cur','x',{duration:.2}),cy=gsap.quickTo('#cur','y',{duration:.2});addEventListener('pointermove',e=>{cx(e.clientX);cy(e.clientY)})}
+if(!reduce&&matchMedia('(pointer:fine)').matches){
+ const dot=$('#cur');
+ addEventListener('pointermove',e=>{
+  if(e.pointerType==='touch')return;
+  document.documentElement.classList.add('particle-pointer');
+  dot.style.opacity='1';dot.style.transform='translate3d('+e.clientX+'px,'+e.clientY+'px,0)';
+  dot.classList.toggle('hot',!!e.target.closest('a,button'));
+ });
+ document.addEventListener('pointerleave',()=>document.documentElement.classList.remove('particle-pointer'));
+}
 
 /* web fonts change text metrics, so re-measure once they arrive */
 let rft=0;const refreshSoon=()=>{clearTimeout(rft);rft=setTimeout(()=>ScrollTrigger.refresh(),150)};
 if(document.fonts)document.fonts.ready.then(()=>{refreshSoon();warm()});else warm();addEventListener('load',refreshSoon);
 /* hand-off from the intro loader: begin() runs as the reveal starts, finish() once the loader is gone.
    If this script never reaches this point (e.g. a CDN library failed), the loader fails open after a few seconds. */
-const beginSite=()=>{lenis&&lenis.start();const I=INTRO||{};I.beginCalled=true;if(I.scatterX&&I.scatterY){for(let i=0;i<N;i++){X[i]=I.scatterX[i];Y[i]=I.scatterY[i]}}setMode('portrait');if(!reduce)gsap.from('.hi .ln>i',{yPercent:110,duration:1.1,stagger:.12,ease:'power4.out',delay:.35})},
- finishSite=()=>{beginSite();ScrollTrigger.refresh()};
+const beginSite=()=>{if(INTRO?.beginCalled)return;lenis&&lenis.start();const I=INTRO||{};I.beginCalled=true;if(I.scatterX&&I.scatterY){for(let i=0;i<Math.min(N,I.scatterX.length,I.scatterY.length);i++){X[i]=I.scatterX[i];Y[i]=I.scatterY[i]}}if(I.handOff)alpha=1;setMode(pick());if(!reduce&&!location.hash)gsap.from('.hi .ln>i',{yPercent:110,duration:1.1,stagger:.12,ease:'power4.out',delay:.35})},
+ finishSite=()=>{beginSite();ScrollTrigger.refresh();if(INTRO){INTRO.scatterX=INTRO.scatterY=INTRO.begin=INTRO.finish=null}
+ const target=document.getElementById(location.hash.slice(1));if(target)navigate(dest(location.hash),true)};
+if(window.mountRail)mountRail({navigate,reduce,phoneScreen});
 if(INTRO&&!INTRO.done){INTRO.begin=beginSite;INTRO.finish=finishSite;INTRO.ready=true}else{beginSite();finishSite()}
 })();
 </script>
