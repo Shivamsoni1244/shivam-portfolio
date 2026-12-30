@@ -12,17 +12,15 @@ Extract the archive before opening index.html. No build or package installation 
 
 ## Editing
 
-The HTML, CSS and animation logic are in index.html. The portrait uses photo.webp. If replacing it, update the matching data URI in portrait-data.js for direct file opening. Update og-image.png separately for link previews. The existing workers.dev address is retained in the page metadata, sitemap and robots file. Update those if moving hosts.
+The HTML, CSS and animation logic are in index.html. The portrait uses photo.webp. If replacing it, update the matching data URI in portrait-data.js for direct file opening. Update og-image.webp separately for link previews. The existing workers.dev address is retained in the page metadata, sitemap and robots file. Update those if moving hosts.
 
 GSAP and ScrollTrigger 3.12.5 and Lenis 1.1.13 are bundled locally under vendor/. Keep their license notices. Google Fonts are optional and load asynchronously. Offline typography may differ.
 
 ## Motion changes
 
-The intro now runs for roughly 6.4 seconds (5.2 seconds to form 100%, a 0.4 second pause and a 0.8 second exit) when assets are ready. Reduced motion and direct section links bypass the intro. The displayed percentage is a visual animation. The loader hands off only valid coordinates to the larger canvas. The budget is 10,000 particles on desktop and 4,800 on narrow screens at initial load. Render resolution is capped at about 2.8 million canvas pixels. On phones, swipe vertically once per Journey step. Use the numbered buttons for direct jumps. Swipe beyond either end to resume normal page scrolling. The desktop Lenis instance follows the 800px breakpoint.
+The intro takes about 11 seconds through the portrait reveal. It uses randomized percentage milestones and a centered caption. The loader uses up to 5,000 particles on desktop and 2,400 on narrow screens. The portrait doubles those counts. The percentage represents animation progress. Reduced motion and direct section links bypass the intro.
 
-## Particle continuity
-
-The intro uses staggered, curved transitions between percentage milestones. White and violet loader dots use the original portrait sizes (desktop 1.2 and 1.5 CSS pixels, mobile 1.5 and 1.8). At the end the two canvases share the scattered coordinates.
+On phones, swipe once per Journey step or tap a numbered button. Swipe past either end to resume normal scrolling. Touch the particles between the AI/ML badge and Python to move them aside.
 
 After Journey the particles gather into a moving cluster. Entering Contact spreads them into the closing portrait. Scrolling back collects them again. A fine pointer uses a custom dot and ring once it moves. Phones skip the pointer cluster entirely. The Python and Software illustrations use irregular, stable particle positions on phones. Reduced motion retains the system cursor and static layout.
 

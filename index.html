@@ -13,15 +13,15 @@
 <meta property="og:title" content="Shivam Soni | Aspiring AI Engineer &amp; Python Developer">
 <meta property="og:description" content="Portfolio of Shivam Soni, an aspiring AI engineer and Python developer in Indore, featuring projects and skills in machine learning, generative AI and agentic AI.">
 <meta property="og:url" content="https://shivam-portfolio.shubhsoni1244.workers.dev/">
-<meta property="og:image" content="https://shivam-portfolio.shubhsoni1244.workers.dev/og-image.png">
-<meta property="og:image:type" content="image/png">
+<meta property="og:image" content="https://shivam-portfolio.shubhsoni1244.workers.dev/og-image.webp">
+<meta property="og:image:type" content="image/webp">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
 <meta property="og:image:alt" content="Shivam Soni, aspiring AI engineer and Python developer">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Shivam Soni | Aspiring AI Engineer &amp; Python Developer">
 <meta name="twitter:description" content="Portfolio of Shivam Soni, an aspiring AI engineer and Python developer in Indore, featuring projects and skills in machine learning, generative AI and agentic AI.">
-<meta name="twitter:image" content="https://shivam-portfolio.shubhsoni1244.workers.dev/og-image.png">
+<meta name="twitter:image" content="https://shivam-portfolio.shubhsoni1244.workers.dev/og-image.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;600;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
@@ -50,12 +50,15 @@ main{position:relative;z-index:2}
 
 /* gate */
 /* intro: particle loader. Runs once when the site opens, then is removed from the DOM (it can never restart on in-page navigation) */
-#ld{position:fixed;inset:0;background:#0a0a0a;color:#f2f2f4;z-index:100;overflow:hidden;touch-action:none;overscroll-behavior:none}
-#ldc{position:absolute;inset:0;width:100%;height:100%;display:block}
-#ld .glow{position:absolute;left:50%;top:50%;width:min(94vmin,860px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle closest-side,rgba(106,90,249,.28) 0%,rgba(106,90,249,.10) 42%,rgba(106,90,249,0) 100%);opacity:0;pointer-events:none}
-#ld .top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:calc(1.6rem + env(safe-area-inset-top,0px)) clamp(1rem,4vw,3rem) 0}
-#ld .mid{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
-#ld .cap{position:absolute;left:50%;top:50%;translate:-50% 0;white-space:nowrap;letter-spacing:.2em}
+#ld{position:fixed;inset:0;z-index:100;overflow:hidden;touch-action:none;overscroll-behavior:none;--pad:clamp(20px,4vw,68px);background:#0a0a0a;color:#f4f2ff}
+#ldc{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#ld .top,#ld .mid{position:absolute;left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;align-items:center}
+#ld .top{top:calc(clamp(22px,5vh,52px) + env(safe-area-inset-top,0px));font-size:clamp(17px,1.5vw,24px);letter-spacing:-.04em;font-weight:400}
+#ld .top i{color:#8871ff;font-style:normal;letter-spacing:1px}
+#ld .mono{font-size:clamp(10px,.78vw,13px);color:#bcb9ce;letter-spacing:.11em}
+#ld .mid{justify-content:center;text-align:center;pointer-events:none}
+#ld .cap{color:#edeafc}
+@media(max-height:420px){#ld .top{top:12px}}
 /* sections */
 section{position:relative;padding:14vh clamp(1.2rem,6vw,6rem)}
 h2,h3{font-weight:600;letter-spacing:-.04em;line-height:1}
@@ -174,9 +177,6 @@ footer{position:relative;z-index:2;padding:1.2rem clamp(1.2rem,6vw,6rem) 4.9rem;
 <style>#dismiss,.choices button{font:inherit;font-size:.9rem;cursor:pointer;color:inherit;background:transparent;border:1px solid #8887;border-radius:3rem;padding:.7rem 1.1rem}
 #dismiss{position:absolute;right:4vw;top:5rem;color:white;z-index:110}
 #ld{user-select:none;cursor:crosshair}
-#ld .play{position:absolute;bottom:max(5vh,1rem);width:100%;text-align:center;font-size:.67rem;color:#aaa6ba}
-#ld .play::before{content:"Move through the dots · Click to ripple"}
-@media(pointer:coarse){#ld .play::before{content:"Drag through the dots · Tap to ripple"}}
 @media(pointer:fine) and (prefers-reduced-motion:no-preference){
  html.particle-pointer,html.particle-pointer *{cursor:none!important}
  #cur{width:7px;height:7px;background:#fff;mix-blend-mode:difference;z-index:500}
@@ -290,7 +290,11 @@ footer{position:relative;z-index:2;padding:1.2rem clamp(1.2rem,6vw,6rem) 4.9rem;
 </style></head>
 <body>
 <a class="skip" href="#about">Skip to content</a>
-<div id="ld" role="progressbar" aria-label="Portfolio intro animation" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><canvas id="ldc" aria-hidden="true"></canvas><div class="glow"></div><div class="top mono"><span>Shivam Soni · Aspiring AI Engineer</span><span>Indore, IN</span></div><div class="mid"><span class="cap mono" id="ldcap">Gathering points</span></div><div class="play mono" aria-hidden="true"></div></div>
+<div id="ld" role="progressbar" aria-label="Portfolio intro animation" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+ <canvas id="ldc" aria-hidden="true"></canvas>
+ <div class="top"><span>Shivam Soni <i>••</i></span><span class="mono">Portfolio</span></div>
+ <div class="mid"><span class="cap mono" id="ldcap">Gathering particles</span></div>
+</div>
 <script>
 /* ===== Intro loader: particle-generated percentage =====
    Self-contained: starts the moment it is parsed (it does not wait for GSAP/Lenis to download) and is clock-driven,
@@ -303,34 +307,32 @@ footer{position:relative;z-index:2;padding:1.2rem clamp(1.2rem,6vw,6rem) 4.9rem;
 (()=>{
 const ld=document.getElementById('ld');if(!ld)return;
 const intro=window.__intro={p:0,ready:false,done:false,beginCalled:false,begin:null,finish:null};
+function milestone(lo,hi){
+ let n;
+ do{n=lo+Math.floor(Math.random()*(hi-lo+1))}while(n%10===0);
+ return n;
+}
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,
-  DUR=reduce?1:5200,   /* 0 -> 100 */
-  HOLD=reduce?0:400,    /* 100% stays stable before the site is revealed */
-  GRACE=500,              /* max extra wait if the site is not ready yet: the loader never waits indefinitely */
-  EXIT=reduce?1:800;
+  FIRST=1550,STEP=1520,FORM=1090,HOLD=730,SCATTER=930,
+  beats=[milestone(9,17),milestone(26,38),milestone(49,63),milestone(74,89),100],DUR=FIRST+(beats.length-1)*STEP;
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 if(!location.hash)scrollTo(0,0);
 /* nothing behind the loader can be scrolled while it is up */
 const stop=e=>e.preventDefault(),KEYS={' ':1,PageUp:1,PageDown:1,Home:1,End:1,ArrowUp:1,ArrowDown:1},key=e=>{if(KEYS[e.key]||e.key==='Tab')e.preventDefault();
  if(!e.repeat&&(e.key===' '||e.key==='Enter'))pulse(cx,cy)};
 ['wheel','touchmove'].forEach(t=>ld.addEventListener(t,stop,{passive:false}));addEventListener('keydown',key);
-const cv=document.getElementById('ldc'),ctx=cv.getContext('2d'),capEl=document.getElementById('ldcap'),glow=ld.querySelector('.glow'),mid=ld.querySelector('.mid');
+const cv=document.getElementById('ldc'),ctx=cv.getContext('2d'),capEl=document.getElementById('ldcap'),mid=ld.querySelector('.mid');
 const clamp=v=>v<0?0:v>1?1:v,sm=v=>v*v*(3-2*v),easeOut=v=>1-Math.pow(1-v,3),easeIO3=v=>v<.5?4*v*v*v:1-Math.pow(-2*v+2,3)/2;
-/* simulated progress: time (0..1 of DUR) -> percent. Short slow stretches around 20 / 50 / 80 let each stage be seen and read. */
-const PK=[[0,0],[.22,21],[.44,46],[.72,77],[.875,91],[.95,97],[1,100]];
-function prog(u){for(let i=1;i<PK.length;i++){const a=PK[i-1],b=PK[i];if(u<=b[0])return a[1]+(b[1]-a[1])*((u-a[0])/(b[0]-a[0]))}return 100}
-/* assembly strength vs percent: 20% = first shapes appear, 50% = clearly readable, 80% = most particles placed, 100% = all placed */
-const AP=[[0,.04],[10,.4],[20,.58],[50,.76],[80,.94],[100,1]];
-function asm(p){for(let i=1;i<AP.length;i++){const a=AP[i-1],b=AP[i];if(p<=b[0])return a[1]+(b[1]-a[1])*((p-a[0])/(b[0]-a[0]))}return 1}
+const brand=ld.querySelector('.top');
 /* particles: one set of typed arrays, no per-frame allocation. Colours: white, violet, site purple. */
 const phone=matchMedia('(max-width:600px), (pointer:coarse) and (max-height:500px) and (max-width:1000px)');
-const SMALL=innerWidth<=800,N=SMALL?4800:10000,R0=Math.random,
+const SMALL=innerWidth<=800,N=SMALL?2400:5000,R0=Math.random,
  X=new Float32Array(N),Y=new Float32Array(N),VX=new Float32Array(N),VY=new Float32Array(N),HX=new Float32Array(N),HY=new Float32Array(N),
  TX=new Float32Array(N),TY=new Float32Array(N),U=new Float32Array(N),DL=new Float32Array(N),SZ=new Float32Array(N),SX=new Float32Array(N),SY=new Float32Array(N),
  PH=new Uint16Array(N),CL=new Uint8Array(N),LV=new Uint8Array(N),SIN=new Float32Array(1024),
- COL=['#eeeef2','#9b8cff','#6a5af9'],ALV=[.26,.5,.76,1],LST=[[],[],[]];
+ COL=['#faf9ff','#ae9bff','#7652ff'],ALV=[.33,.69,.91,1],LST=[[],[],[]];
 for(let i=0;i<1024;i++)SIN[i]=Math.sin(i/1024*6.283185);
-for(let i=0;i<N;i++){const r=R0();CL[i]=r<.5?0:r<.78?1:2;LST[CL[i]].push(i);
+for(let i=0;i<N;i++){const r=R0();CL[i]=r<.72?0:r<.88?1:2;LST[CL[i]].push(i);
   HX[i]=R0()*1.3-.15;HY[i]=R0()*1.3-.15;U[i]=R0();DL[i]=R0();PH[i]=R0()*1024|0;SZ[i]=SMALL?(CL[i]?1.8:1.5):(CL[i]?1.5:1.2)}
 /* number -> target coordinates. Glyph pixels are listed column by column, and each particle owns a fixed horizontal rank (U), so when the
    number changes a particle stays in roughly the same part of the screen and only slides to the new shape: digits morph instead of reshuffle. */
@@ -346,19 +348,29 @@ function setTarget(str){curStr=str;const g=glyphs(str);if(!g.n)return;ref=ref||g
   for(let i=0;i<N;i++){const k=(U[i]*g.n)|0,j=((U[i]*7919)%1-.5)*S;TX[i]=ox+g.x[k]*S+j;TY[i]=oy+g.y[k]*S-j*.7}}
 function fit(){const w=ld.clientWidth||innerWidth,h=ld.clientHeight||innerHeight;if(w===W&&h===H)return;
   DPR=Math.min(devicePixelRatio||1,1.5);W=w;H=h;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0);
-  cx=W/2;cy=H/2;fpx=Math.min(H*.42,W*(SMALL?.86:.8)/2.55);capEl.style.top=Math.round(cy+fpx*.36+30)+'px';setTarget(curStr)}
+  cx=W/2;cy=H*.488;fpx=Math.min(246,H*.255,W*(W<600?.71:.51)/2.65);mid.style.top=Math.round(cy+fpx*.41+Math.min(36,Math.max(18,H*.035)))+'px';setTarget(curStr)}
 fit();
-/* first frame: particles start spread over a large area (a bit beyond the screen edges), with slight random velocity */
-for(let i=0;i<N;i++){X[i]=HX[i]*W;Y[i]=HY[i]*H;VX[i]=(R0()-.5)*2;VY[i]=(R0()-.5)*2}
+// Entry starts at the edges. The burst uses independent, stable random velocities.
+const burstX=new Float32Array(N),burstY=new Float32Array(N);
+const dx=new Float32Array(N),dy=new Float32Array(N);
+for(let i=0;i<N;i++){
+ const a=SIN[PH[i]],b=SIN[(PH[i]+256)&1023],scale=(.53+.26*DL[i])/Math.max(Math.abs(a),Math.abs(b));
+ HX[i]=a*scale;HY[i]=b*scale;
+ const angle=R0()*Math.PI*2,speed=Math.sqrt(-2*Math.log(1-R0()))*.30;
+ burstX[i]=speed*Math.cos(angle);burstY[i]=speed*Math.sin(angle);
+}
 let rzr=0;const onRz=()=>{cancelAnimationFrame(rzr);rzr=requestAnimationFrame(fit)};addEventListener('resize',onRz);
 /* readiness of what the hero needs (fonts, photo). Bounded: a slow or blocked request can never hold the loader up. */
 let assets=false;const to=ms=>new Promise(r=>setTimeout(r,ms));
 Promise.all([Promise.race([document.fonts?document.fonts.ready:0,to(2500)]),Promise.race([new Promise(r=>{const im=new Image();im.onload=im.onerror=r;im.src='photo.webp'}),to(2500)])]).then(()=>{assets=true},()=>{assets=true});
-// A staggered wave releases the old glyph before settling at the next one.
-const fromX=new Float32Array(N),fromY=new Float32Array(N);
-const beats=[0,9,18,27,38,48,58,69,78,87,94,100];
-let beat=0;
-let shown=-1,shownT=-1e9,lastC='';
+// Recycle a subset of the glyph points on independent clocks throughout the intro.
+const incoming=Math.ceil(N/18),period=new Float32Array(incoming),offset=new Float32Array(incoming);
+for(let i=0;i<incoming;i++){
+ period[i]=1320+R0()*1050;
+ offset[i]=R0()*period[i];
+}
+let stage=-1;
+const captions=['Gathering particles','Taking shape','Connecting points','Almost there','Welcome'];
 // One reusable wave. Events update coordinates only, the canvas loop does the drawing.
 let px=0,py=0,activeAt=-Infinity,wx=0,wy=0,waveAt=-Infinity;
 function pulse(x,y){wx=x;wy=y;waveAt=performance.now()}
@@ -366,75 +378,91 @@ function point(e){px=e.clientX;py=e.clientY;activeAt=performance.now()}
 ld.addEventListener('pointermove',point);
 ld.addEventListener('pointerdown',e=>{point(e);pulse(px,py)});
 ld.addEventListener('pointerleave',()=>activeAt=-Infinity);
-const K=.025,DAMP=.65,SWL=.0024,DRF=.03,TET=.0006;
-function tick(pr,f,now,ex){
-  const a=asm(pr),fl=Math.floor(pr);
-  while(beat<beats.length-1&&pr>=beats[beat+1])beat++;
-  if(shown!==beats[beat]){
-    fromX.set(X);fromY.set(Y);
-    shown=beats[beat];shownT=now;setTarget(shown+'%');
-    ld.dataset.pct=shown;ld.setAttribute('aria-valuenow',shown);
-    const c=shown>=100?'Ready':a<.3?'Gathering points':'Forming structure';if(c!==lastC){lastC=c;capEl.textContent=c}}
-  glow.style.opacity=(clamp(.1+.9*a*a)*(1-clamp(ex*1.6))).toFixed(3);glow.style.scale=1+ex*.5;
-  if(ex>0){mid.style.opacity=1-clamp((ex-.05)/.4)}
-  const follow=1-Math.pow(.36,f),dm=Math.pow(DAMP,f),tt=reduce?0:(now*.15)|0,jt=reduce?0:(now*.21)|0,xe=easeOut(ex),fade=1-clamp(ex*1.25);
-  const dotScale=phone.matches ? .68 : 1;
-  const age=(now-shownT)/(shown===100?240:260);
-  const strength=(1-clamp((now-activeAt)/650))*fade;
-  const reach=Math.min(115,W*.19),wave=clamp((now-waveAt)/850);
-  const radius=wave*Math.min(W*.76,H*.75),band=reach*.46;
-  /* physics */
-  for(let i=0;i<N;i++){
-    const w=sm(clamp((a-DL[i]*.6)/.4)),iw=1-w;
-    if(reduce){const px=w>.5?TX[i]:HX[i]*W,py=w>.5?TY[i]:HY[i]*H;X[i]=px;Y[i]=py}
-    else{
-      const u=ex?1:sm(clamp((age-.24*DL[i]-.11*U[i])/.65));
-      const arc=4*u*(1-u)*fpx*(.025+.135*DL[i]);
-      const angle=(PH[i]+beat*163+(u*240|0))&1023;
-      const dx=fromX[i]+(TX[i]-fromX[i])*u+arc*SIN[angle]-X[i];
-      const dy=fromY[i]+(TY[i]-fromY[i])*u+arc*SIN[(angle+256)&1023]-Y[i];
-      const sw=w*iw*SWL;
-      let ax=dx*K*w-dy*sw+SIN[(tt+PH[i])&1023]*DRF*iw+(HX[i]*W-X[i])*TET*iw,
-          ay=dy*K*w+dx*sw+SIN[(tt+PH[i]+256)&1023]*DRF*iw+(HY[i]*H-Y[i])*TET*iw;
-      if(strength>0){
-        const u=X[i]-px,v=Y[i]-py,d2=u*u+v*v;
-        if(d2<reach*reach){
-          const dist=Math.sqrt(d2)||1;
-          const force=(1-dist/reach)**2*strength*(w?3.8:1.3)/dist;
-          ax+=(u-.38*v)*force;ay+=(v+.38*u)*force;
-        }
-      }
-      if(wave<1){
-        const u=X[i]-wx,v=Y[i]-wy,dist=Math.sqrt(u*u+v*v)||1;
-        const q=1-Math.abs(dist-radius)/band;
-        if(q>0){const force=q*q*(1-wave)*fade*4/dist;ax+=u*force;ay+=v*force}
-      }
-      VX[i]=(VX[i]+ax*f)*dm;VY[i]=(VY[i]+ay*f)*dm;
-      const settle=w*follow;
-      X[i]+=dx*settle+VX[i]*f;Y[i]+=dy*settle+VY[i]*f}
-    LV[i]=Math.min(3,(.12+.9*w)*4|0)}
-  /* draw: 3 colours x 4 opacity levels, one fillRect per particle, no per-particle state changes */
-  ctx.clearRect(0,0,W,H);
-  for(let c=0;c<3;c++){ctx.fillStyle=COL[c];const L=LST[c];
-    for(let lv=0;lv<4;lv++){ctx.globalAlpha=ALV[lv]*fade;if(ctx.globalAlpha<.01)continue;
-      for(let j=0;j<L.length;j++){const i=L[j];if(LV[i]!==lv)continue;
-        const d=DL[i],push=1+xe*(.4+d*1.6),sh=reduce?0:SIN[(jt+PH[i])&1023]*.6*(a>.99?1:0),x=cx+(X[i]-cx)*push+sh,y=cy+(Y[i]-cy)*push+(reduce?0:SIN[(jt+PH[i]+256)&1023]*.6*(a>.99?1:0));
-        if(x<-6||x>W+6||y<-6||y>H+6)continue;const s=SZ[i]*dotScale;ctx.fillRect(x-s/2,y-s/2,s,s)}}}
-  if(wave<1){
-    ctx.globalAlpha=.65*(1-wave)*fade;ctx.strokeStyle='#b6aaff';ctx.lineWidth=1.3;
-    ctx.beginPath();ctx.arc(wx,wy,radius,0,Math.PI*2);ctx.stroke();
-  }
-  if(ex>0&&!reduce){const q=clamp(ex/.7);if(q<1){ctx.globalAlpha=(1-q)*.45;ctx.strokeStyle='#6a5af9';ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(cx,cy,fpx*(.5+easeOut(q)*1.8),0,6.283);ctx.stroke()}}
-  ctx.globalAlpha=1}
-let t0=0,tl=0,te=0,phase=0,scatPhase=0,raf=0;
-function end(){if(intro.done)return;intro.done=true;cancelAnimationFrame(raf);cancelAnimationFrame(rzr);removeEventListener('keydown',key);removeEventListener('resize',onRz);cache.clear();ld.remove();try{intro.finish&&intro.finish()}catch(e){}}
+let start=-1,last=0,raf=0;
 function frame(now){
-  if(reduce||location.hash){end();return}if(!t0){t0=tl=now}
-  const t=now-t0,f=Math.min(2.5,(now-tl)/16.667||1);tl=now;
-  if(phase<2){const u=Math.min(1,t/DUR);intro.p=u;tick(prog(u),f,now,0);
-    if(t>=DUR+HOLD&&((intro.ready&&assets)||t>DUR+HOLD+GRACE)){phase=2;te=now}}
-  else{if(scatPhase===0){scatPhase=1;for(let i=0;i<N;i++){TX[i]=cx+(X[i]-cx)*1.65+W*(R0()-.5)*.24;TY[i]=cy+(Y[i]-cy)*1.65+H*(R0()-.5)*.24}}const x=Math.min(1,(now-te)/EXIT);if(x>=0.27&&!intro.handOff){for(let i=0;i<N;i++){const spread=1+easeOut(x)*(.4+DL[i]*1.6);SX[i]=cx+(X[i]-cx)*spread;SY[i]=cy+(Y[i]-cy)*spread}intro.scatterX=SX;intro.scatterY=SY;intro.handOff=true;intro.begin?.();if(intro.beginCalled){ld.style.visibility='hidden'}}ld.style.opacity=(1-easeIO3(clamp((x-.1)/.9))).toFixed(3);tick(100,f,now,x);if(x>=1){end();return}}
-  raf=requestAnimationFrame(frame)}
+ if(reduce||location.hash){end();return}
+ if(start<0){start=last=now}
+ const t=now-start,dt=Math.min(3,(now-last)/16.667||1);last=now;
+ const idx=Math.min(beats.length-1,Math.max(0,1+Math.floor((t-FIRST-(STEP-FORM))/STEP)));
+ const elapsed=idx?t-FIRST-(STEP-FORM)-(idx-1)*STEP:t;
+ const progress=clamp(elapsed/(idx?FORM:FIRST));
+ const exit=clamp((t-DUR-HOLD)/SCATTER);
+ if(idx!==stage){
+   stage=idx;setTarget(beats[idx]+'%');capEl.textContent=captions[idx];
+   ld.setAttribute('aria-valuenow',beats[idx]);
+ }
+ const prior=beats[idx-1]||0;
+ intro.p=(prior+(beats[idx]-prior)*sm(progress))*.01;
+
+ brand.style.opacity=mid.style.opacity=1-sm(exit);
+ // Each numeral has exactly its percentage of the full portrait budget.
+ const active=N*beats[idx]/100,previous=N*prior/100;
+ const size=phone.matches?.68:1,scale=Math.min(W,H);
+ const pulseAge=clamp((now-waveAt)/1100),radius=pulseAge*scale*.88;
+ const reach=Math.min(W*.24,138),strength=1-clamp((now-activeAt)/800);
+ const phase=(now*.1)|0,drag=Math.pow(.84,dt);
+ ctx.clearRect(0,0,W,H);
+ for(let c=0;c<3;c++){
+   ctx.fillStyle=COL[c];const ids=LST[c];ctx.globalAlpha=1;
+   for(let j=0;j<ids.length;j++){
+     const i=ids[j],sx=HX[i]*W,sy=HY[i]*H;
+     if(i>=active)break;
+     const arriving=i>=previous;
+     if(arriving){SX[i]=cx+sx;SY[i]=cy+sy}
+     const delay=.24*DL[i]+.12*U[i];
+     const v=clamp((progress-delay)/.64),u=sm(v);
+     const arc=4*u*(1-u),a=(PH[i]+idx*231)&1023;
+     let x=SX[i]+(TX[i]-SX[i])*u,y=SY[i]+(TY[i]-SY[i])*u;
+     if(!arriving){
+       // Each point disperses along a fixed direction, without angular motion.
+       const distance=scale*(.065+.22*DL[i]);
+       x+=SIN[a]*arc*distance;
+       y+=SIN[(a+256)&1023]*arc*distance;
+     }
+     if(i%18===0){
+       // Follow the moving digit, including its deformation, with no reset at a milestone.
+       const stream=i/18,cycle=(Math.min(t,DUR+HOLD)+offset[stream])/period[stream],lap=Math.floor(cycle);
+       const travel=clamp((cycle-lap)/.86);
+       const f=travel*(1+travel-travel*travel);
+       const edge=stream&3,side=(PH[i]/1024+lap*.381966)%1;
+       const ox=edge===0?-5:edge===1?W+5:side*W;
+       const oy=edge===2?-5:edge===3?H+5:side*H;
+
+       const targetX=arriving?TX[i]:x,targetY=arriving?TY[i]:y;
+       x=ox+(targetX-ox)*f;
+       y=oy+(targetY-oy)*f;
+     }
+     if(exit){
+       const q=sm(clamp((exit-.28*DL[i])/(.72+.21*U[i])));
+       x+=burstX[i]*W*q;y+=burstY[i]*H*q;
+     }
+     if(strength||pulseAge<1){
+       const ax=x-px,ay=y-py,d=Math.hypot(ax,ay)||1;
+       if(strength&&d<reach){
+         const force=strength*(1-d/reach)**2*dt*2.4/d;
+         VX[i]+=ax*force;VY[i]+=ay*force;
+       }
+       if(pulseAge<1){
+         const bx=x-wx,by=y-wy,r=Math.hypot(bx,by)||1;
+         const q=1-Math.abs(r-radius)/(reach*.55);
+         if(q>0){const f=q*q*(1-pulseAge)*4*dt/r;VX[i]+=bx*f;VY[i]+=by*f}
+       }
+     }
+     VX[i]=(VX[i]-dx[i]*.022*dt)*drag;VY[i]=(VY[i]-dy[i]*.022*dt)*drag;
+     dx[i]+=VX[i]*dt;dy[i]+=VY[i]*dt;
+     X[i]=x+dx[i]+SIN[(phase+PH[i])&1023]*.95;
+     Y[i]=y+dy[i]+SIN[(phase+PH[i]*7)&1023]*.95;
+     const d=SZ[i]*size;
+     if(X[i]>=0&&X[i]<W&&Y[i]>=0&&Y[i]<H)ctx.fillRect(X[i]-d/2,Y[i]-d/2,d,d);
+   }
+ }
+ if(progress===1&&!exit){SX.set(TX);SY.set(TY)}
+ if(exit===1&&((intro.ready&&assets)||t>DUR+HOLD+SCATTER+500)){
+   intro.scatterX=X;intro.scatterY=Y;intro.handOff=true;end();return;
+ }
+ raf=requestAnimationFrame(frame);
+}
+function end(){if(intro.done)return;intro.done=true;cancelAnimationFrame(raf);cancelAnimationFrame(rzr);removeEventListener('keydown',key);removeEventListener('resize',onRz);cache.clear();ld.remove();try{intro.finish&&intro.finish()}catch(e){}}
 raf=requestAnimationFrame(frame);
 })();
 </script>
@@ -845,7 +873,7 @@ gsap.ticker.add(()=>{
  if(elapsed<14&&scrollY===previousScroll)return;
  const dt=Math.min(3,elapsed/16.667);paintTime=clock;previousScroll=scrollY;
  cogTheme();applyTheme();if(reduce)return; if(INTRO&&!INTRO.done&&!INTRO.beginCalled)return;const want=pick();if(want!==(mode||'')){try{setMode(want)}catch(e){pend=want}}
- const now=performance.now(),T=reduce?0:now/1000;lens(T,dt);if(mode==="orbit"){gather(now);return}const out=(now-release)/1050;alpha+=(alphaT-alpha)*(1-.87**dt);
+ const now=performance.now(),T=reduce?0:now/1000;lens(T,dt);if(mode==="orbit"){gather(now);return}const arriving=mode==='portrait'&&release!==-Infinity;const out=(now-release)/(arriving?1750:1050);alpha+=(alphaT-alpha)*(1-.87**dt);
  if(alpha<.01&&!mode){if(!cleared){ctx.clearRect(0,0,W,H);cleared=true}return}cleared=false;
  const b=mode?M[mode].get():{x:0,y:0,w:1,h:1},isS=!!mode&&/^s\d$/.test(mode),mobileLink=phoneScreen.matches&&H>550&&jST&&(mode==='badge'||mode==='s0'),gj=mobileLink?1:isS?J.v:1;if(isS)b.y+=(1-gj)*28;const bd=mode==='badge',label=mode==='portrait'?M.name.get():null;
  // Morph by scroll position, without resetting the particle positions or starting a burst.
@@ -931,7 +959,7 @@ gsap.ticker.add(()=>{
    let xi,yi;
    if(out<1){
      const u=sm(clamp((out-.31*(RX[i]+1)*.5)/.69));
-     if(!u)continue;
+     if(!u&&!arriving)continue;
      const bow=4*u*(1-u)*Math.min(W,H)*.19;
      xi=X[i]=origX[i]+(tx-origX[i])*u+bow*RY[i];
      yi=Y[i]=origY[i]+(ty-origY[i])*u-bow*RX[i];
@@ -1142,7 +1170,14 @@ let rft=0;const refreshSoon=()=>{clearTimeout(rft);rft=setTimeout(()=>ScrollTrig
 if(document.fonts)document.fonts.ready.then(()=>{refreshSoon();warm()});else warm();addEventListener('load',refreshSoon);
 /* hand-off from the intro loader: begin() runs as the reveal starts, finish() once the loader is gone.
    If this script never reaches this point (e.g. a CDN library failed), the loader fails open after a few seconds. */
-const beginSite=()=>{if(INTRO?.beginCalled)return;lenis&&lenis.start();const I=INTRO||{};I.beginCalled=true;if(I.scatterX&&I.scatterY){for(let i=0;i<Math.min(N,I.scatterX.length,I.scatterY.length);i++){X[i]=I.scatterX[i];Y[i]=I.scatterY[i]}}if(I.handOff)alpha=1;setMode(pick());if(!reduce&&!location.hash)gsap.from('.hi .ln>i',{yPercent:110,duration:1.1,stagger:.12,ease:'power4.out',delay:.35})},
+const beginSite=()=>{if(INTRO?.beginCalled)return;lenis&&lenis.start();const I=INTRO||{};I.beginCalled=true;if(I.scatterX&&I.scatterY){// Each loader point splits into two as the full portrait forms.
+ const count=Math.min(I.scatterX.length,I.scatterY.length);
+ for(let i=0;i<N;i++){X[i]=I.scatterX[i%count];Y[i]=I.scatterY[i%count]}}if(I.handOff)alpha=1;setMode(pick());
+ if(I.handOff&&mode==='portrait'){
+   origX.set(X);origY.set(Y);release=performance.now();
+   gsap.from('.hi p,.hi .cue,.geo,.hint',{opacity:0,duration:.65,delay:1.05});
+ }
+ if(!reduce&&!location.hash)gsap.from('.hi .ln>i',{yPercent:110,duration:1.1,stagger:.12,ease:'power4.out',delay:.72})},
  finishSite=()=>{beginSite();ScrollTrigger.refresh();if(INTRO){INTRO.scatterX=INTRO.scatterY=INTRO.begin=INTRO.finish=null}
  const target=document.getElementById(location.hash.slice(1));if(target)navigate(dest(location.hash),true)};
 if(window.mountRail)mountRail({navigate,reduce,phoneScreen});
